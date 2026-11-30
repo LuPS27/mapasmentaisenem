@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Equilíbrio químico no ENEM</title><desc id="d">Mapa visual com equilíbrio dinâmico, constante K, quociente Q e fatores de deslocamento.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#160b3d"/><stop offset=".55" stop-color="#401a78"/><stop offset="1" stop-color="#0f6d75"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-opacity=".28"/></filter></defs>
+<rect width="1600" height="900" rx="36" fill="url(#bg)"/>
+<circle cx="1450" cy="110" r="180" fill="#ffcf4a" opacity=".14"/><circle cx="140" cy="770" r="220" fill="#42e3c0" opacity=".12"/>
+<text x="90" y="92" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#42e3c0" letter-spacing="5">QUÍMICA • MAPAS DO ENEM</text>
+<text x="90" y="190" font-family="Arial,sans-serif" font-size="76" font-weight="900" fill="#fff">EQUILÍBRIO QUÍMICO</text>
+<text x="90" y="250" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#ffcf4a">o sistema não parou: as velocidades se igualaram</text>
+<g filter="url(#sh)">
+<rect x="90" y="320" width="650" height="190" rx="28" fill="#fff"/>
+<text x="130" y="374" font-family="Arial,sans-serif" font-size="27" font-weight="800" fill="#4b2385">EQUILÍBRIO DINÂMICO</text>
+<text x="130" y="430" font-family="Arial,sans-serif" font-size="42" font-weight="900" fill="#17112c">v direta = v inversa</text>
+<text x="130" y="476" font-family="Arial,sans-serif" font-size="25" fill="#554b67">concentrações constantes ≠ iguais</text>
+<rect x="790" y="320" width="720" height="190" rx="28" fill="#ffcf4a"/>
+<text x="830" y="374" font-family="Arial,sans-serif" font-size="27" font-weight="800" fill="#43206d">Kc E Qc</text>
+<text x="830" y="430" font-family="Arial,sans-serif" font-size="35" font-weight="900" fill="#17112c">Q &lt; K → produtos</text>
+<text x="830" y="474" font-family="Arial,sans-serif" font-size="35" font-weight="900" fill="#17112c">Q &gt; K → reagentes</text>
+<rect x="90" y="560" width="1420" height="220" rx="28" fill="#f8f4ff"/>
+<text x="130" y="620" font-family="Arial,sans-serif" font-size="28" font-weight="900" fill="#4b2385">LE CHÂTELIER: O QUE DESLOCA?</text>
+<g font-family="Arial,sans-serif" font-size="28" font-weight="800" fill="#17112c">
+<rect x="130" y="660" width="300" height="74" rx="18" fill="#d8ccff"/><text x="165" y="707">CONCENTRAÇÃO</text>
+<text x="460" y="708" font-size="38" fill="#6d3cc9">→</text>
+<rect x="520" y="660" width="220" height="74" rx="18" fill="#c7f5eb"/><text x="565" y="707">PRESSÃO</text>
+<text x="770" y="708" font-size="38" fill="#0a8b79">→</text>
+<rect x="830" y="660" width="270" height="74" rx="18" fill="#ffe58a"/><text x="865" y="707">TEMPERATURA</text>
+<text x="1130" y="708" font-size="38" fill="#c27b00">→</text>
+<rect x="1190" y="660" width="270" height="74" rx="18" fill="#ffd4dd"/><text x="1230" y="692">CATALISADOR</text><text x="1240" y="720" font-size="18">acelera; não desloca</text>
+</g></g>
+<text x="90" y="850" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#fff">K muda apenas com a temperatura • leia estados físicos e coeficientes</text>
+</svg>
