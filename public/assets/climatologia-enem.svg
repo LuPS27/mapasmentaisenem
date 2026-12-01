@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Climatologia no ENEM</title><desc id="d">Mapa visual com tempo e clima, fatores climáticos, massas de ar, chuvas e climograma.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#072c4d"/><stop offset=".55" stop-color="#075b70"/><stop offset="1" stop-color="#3c7f42"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-opacity=".25"/></filter></defs>
+<rect width="1600" height="900" rx="36" fill="url(#bg)"/>
+<circle cx="1450" cy="115" r="170" fill="#ffd24d" opacity=".18"/><circle cx="160" cy="790" r="220" fill="#7ce5d4" opacity=".12"/>
+<text x="90" y="92" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#9af1e1" letter-spacing="5">GEOGRAFIA • MAPAS DO ENEM</text>
+<text x="90" y="190" font-family="Arial,sans-serif" font-size="78" font-weight="900" fill="#fff">CLIMATOLOGIA</text>
+<text x="90" y="250" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#ffd24d">leia o céu, o mapa e o gráfico</text>
+<g filter="url(#sh)">
+<rect x="90" y="320" width="680" height="190" rx="28" fill="#fff"/>
+<text x="130" y="375" font-family="Arial,sans-serif" font-size="28" font-weight="900" fill="#087286">TEMPO ≠ CLIMA</text>
+<text x="130" y="430" font-family="Arial,sans-serif" font-size="34" font-weight="900" fill="#142838">agora e curto prazo</text>
+<text x="130" y="474" font-family="Arial,sans-serif" font-size="27" fill="#486070">padrões de décadas</text>
+<rect x="820" y="320" width="690" height="190" rx="28" fill="#ffd24d"/>
+<text x="860" y="375" font-family="Arial,sans-serif" font-size="28" font-weight="900" fill="#16434a">FATORES CLIMÁTICOS</text>
+<text x="860" y="430" font-family="Arial,sans-serif" font-size="30" font-weight="800" fill="#142838">latitude • altitude • relevo</text>
+<text x="860" y="474" font-family="Arial,sans-serif" font-size="27" fill="#31484e">maritimidade • vegetação</text>
+<rect x="90" y="560" width="1420" height="220" rx="28" fill="#f4fbff"/>
+<text x="130" y="620" font-family="Arial,sans-serif" font-size="28" font-weight="900" fill="#087286">INTERPRETE ANTES DE DECORAR</text>
+<g font-family="Arial,sans-serif" font-size="28" font-weight="800" fill="#142838">
+<rect x="130" y="660" width="285" height="74" rx="18" fill="#cceaf5"/><text x="180" y="707">MASSAS DE AR</text>
+<text x="445" y="708" font-size="38" fill="#1787a2">→</text>
+<rect x="510" y="660" width="235" height="74" rx="18" fill="#d8f1dc"/><text x="570" y="707">CHUVAS</text>
+<text x="775" y="708" font-size="38" fill="#3c9148">→</text>
+<rect x="840" y="660" width="270" height="74" rx="18" fill="#ffe79a"/><text x="885" y="707">CLIMOGRAMA</text>
+<text x="1140" y="708" font-size="38" fill="#cb8e00">→</text>
+<rect x="1205" y="660" width="255" height="74" rx="18" fill="#d8ccff"/><text x="1248" y="707">IMPACTOS</text>
+</g></g>
+<text x="90" y="850" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#fff">dados → padrão → processo → consequência</text>
+</svg>
