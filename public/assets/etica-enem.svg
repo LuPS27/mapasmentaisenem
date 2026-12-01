@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Ética no ENEM</title><desc id="d">Mapa visual comparando virtude em Aristóteles, dever em Kant e consequências no utilitarismo.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24104f"/><stop offset=".52" stop-color="#5e267f"/><stop offset="1" stop-color="#9b3d5d"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-opacity=".28"/></filter></defs>
+<rect width="1600" height="900" rx="36" fill="url(#bg)"/>
+<circle cx="1445" cy="110" r="180" fill="#ffd459" opacity=".17"/><circle cx="140" cy="790" r="220" fill="#74ead0" opacity=".11"/>
+<text x="90" y="92" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#8ef0dc" letter-spacing="5">FILOSOFIA • MAPAS DO ENEM</text>
+<text x="90" y="190" font-family="Arial,sans-serif" font-size="80" font-weight="900" fill="#fff">ÉTICA NO ENEM</text>
+<text x="90" y="250" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#ffd459">três critérios para decidir</text>
+<g filter="url(#sh)">
+<rect x="90" y="325" width="440" height="410" rx="30" fill="#fff"/>
+<text x="130" y="390" font-family="Arial,sans-serif" font-size="29" font-weight="900" fill="#61328a">ARISTÓTELES</text>
+<text x="130" y="470" font-family="Arial,sans-serif" font-size="48" font-weight="900" fill="#251833">VIRTUDE</text>
+<text x="130" y="525" font-family="Arial,sans-serif" font-size="27" fill="#5a5062">caráter • hábito</text>
+<text x="130" y="565" font-family="Arial,sans-serif" font-size="27" fill="#5a5062">prudência • vida boa</text>
+<rect x="580" y="325" width="440" height="410" rx="30" fill="#ffd459"/>
+<text x="620" y="390" font-family="Arial,sans-serif" font-size="29" font-weight="900" fill="#5d2b77">KANT</text>
+<text x="620" y="470" font-family="Arial,sans-serif" font-size="48" font-weight="900" fill="#251833">DEVER</text>
+<text x="620" y="525" font-family="Arial,sans-serif" font-size="27" fill="#58464d">autonomia • universal</text>
+<text x="620" y="565" font-family="Arial,sans-serif" font-size="27" fill="#58464d">pessoa como fim</text>
+<rect x="1070" y="325" width="440" height="410" rx="30" fill="#c9f4ea"/>
+<text x="1110" y="390" font-family="Arial,sans-serif" font-size="29" font-weight="900" fill="#176f69">UTILITARISMO</text>
+<text x="1110" y="470" font-family="Arial,sans-serif" font-size="42" font-weight="900" fill="#251833">CONSEQUÊNCIAS</text>
+<text x="1110" y="525" font-family="Arial,sans-serif" font-size="27" fill="#3f5d59">bem-estar • impactos</text>
+<text x="1110" y="565" font-family="Arial,sans-serif" font-size="27" fill="#3f5d59">todos os afetados</text>
+</g>
+<text x="90" y="835" font-family="Arial,sans-serif" font-size="29" font-weight="800" fill="#fff">Pergunte: por que a ação seria correta?</text>
+</svg>
