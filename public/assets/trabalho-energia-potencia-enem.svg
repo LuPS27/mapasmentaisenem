@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Trabalho, energia e potência no ENEM</title><desc id="d">Mapa visual com trabalho, energia cinética e potencial, conservação, potência e rendimento.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081d45"/><stop offset=".5" stop-color="#154d83"/><stop offset="1" stop-color="#087b78"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-opacity=".27"/></filter></defs>
+<rect width="1600" height="900" rx="36" fill="url(#bg)"/>
+<circle cx="1450" cy="110" r="180" fill="#ffd24d" opacity=".17"/><circle cx="130" cy="790" r="210" fill="#59efd1" opacity=".12"/>
+<text x="90" y="92" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#76efd9" letter-spacing="5">FÍSICA • MAPAS DO ENEM</text>
+<text x="90" y="180" font-family="Arial,sans-serif" font-size="70" font-weight="900" fill="#fff">TRABALHO • ENERGIA</text>
+<text x="90" y="250" font-family="Arial,sans-serif" font-size="48" font-weight="900" fill="#ffd24d">POTÊNCIA</text>
+<g filter="url(#sh)">
+<rect x="90" y="325" width="440" height="390" rx="30" fill="#fff"/>
+<text x="130" y="390" font-family="Arial,sans-serif" font-size="29" font-weight="900" fill="#15538a">TRABALHO</text>
+<text x="130" y="480" font-family="Arial,sans-serif" font-size="43" font-weight="900" fill="#15273a">W = F · d · cos θ</text>
+<text x="130" y="540" font-family="Arial,sans-serif" font-size="27" fill="#526575">transferência de energia</text>
+<rect x="580" y="325" width="440" height="390" rx="30" fill="#ffd24d"/>
+<text x="620" y="390" font-family="Arial,sans-serif" font-size="29" font-weight="900" fill="#18536b">ENERGIA</text>
+<text x="620" y="465" font-family="Arial,sans-serif" font-size="37" font-weight="900" fill="#15273a">Ec + Ep</text>
+<text x="620" y="520" font-family="Arial,sans-serif" font-size="28" fill="#4f4a35">conservação</text>
+<text x="620" y="560" font-family="Arial,sans-serif" font-size="28" fill="#4f4a35">e dissipação</text>
+<rect x="1070" y="325" width="440" height="390" rx="30" fill="#c9f5ec"/>
+<text x="1110" y="390" font-family="Arial,sans-serif" font-size="29" font-weight="900" fill="#08746e">POTÊNCIA</text>
+<text x="1110" y="480" font-family="Arial,sans-serif" font-size="45" font-weight="900" fill="#15273a">P = ΔE / Δt</text>
+<text x="1110" y="540" font-family="Arial,sans-serif" font-size="27" fill="#46635e">rapidez da transformação</text>
+</g>
+<text x="90" y="820" font-family="Arial,sans-serif" font-size="29" font-weight="800" fill="#fff">estado inicial → transformação → estado final</text>
+</svg>
