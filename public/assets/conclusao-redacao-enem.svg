@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Conclusão da redação do ENEM</title><desc id="d">Mapa visual com fechamento da tese e os cinco elementos da proposta de intervenção.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b1148"/><stop offset=".55" stop-color="#68308f"/><stop offset="1" stop-color="#c24b6e"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-opacity=".28"/></filter></defs>
+<rect width="1600" height="900" rx="36" fill="url(#bg)"/><circle cx="1450" cy="105" r="180" fill="#ffd65d" opacity=".18"/><circle cx="130" cy="790" r="220" fill="#80ead4" opacity=".11"/>
+<text x="90" y="92" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#91f0dd" letter-spacing="5">REDAÇÃO • MAPAS DO ENEM</text>
+<text x="90" y="186" font-family="Arial,sans-serif" font-size="72" font-weight="900" fill="#fff">CONCLUSÃO DA REDAÇÃO</text>
+<text x="90" y="248" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#ffd65d">feche a tese e proponha uma saída</text>
+<g filter="url(#sh)">
+<rect x="90" y="320" width="1420" height="170" rx="30" fill="#fff"/>
+<text x="135" y="383" font-family="Arial,sans-serif" font-size="29" font-weight="900" fill="#6b328f">1. RETOMADA INTERPRETATIVA</text>
+<text x="135" y="443" font-family="Arial,sans-serif" font-size="38" font-weight="900" fill="#22172d">problema + tese + argumentos, sem copiar</text>
+<rect x="90" y="545" width="1420" height="210" rx="30" fill="#f8f2ff"/>
+<text x="135" y="607" font-family="Arial,sans-serif" font-size="29" font-weight="900" fill="#6b328f">2. INTERVENÇÃO COMPLETA</text>
+<g font-family="Arial,sans-serif" font-size="26" font-weight="900" fill="#271834">
+<rect x="135" y="650" width="220" height="68" rx="17" fill="#d9ccff"/><text x="195" y="693">AÇÃO</text>
+<rect x="380" y="650" width="220" height="68" rx="17" fill="#c9f3e9"/><text x="440" y="693">AGENTE</text>
+<rect x="625" y="650" width="220" height="68" rx="17" fill="#ffe58f"/><text x="690" y="693">MEIO</text>
+<rect x="870" y="650" width="250" height="68" rx="17" fill="#ffd2dd"/><text x="918" y="693">FINALIDADE</text>
+<rect x="1145" y="650" width="300" height="68" rx="17" fill="#cfe7ff"/><text x="1195" y="693">DETALHAMENTO</text>
+</g></g>
+<text x="90" y="842" font-family="Arial,sans-serif" font-size="28" font-weight="800" fill="#fff">A proposta precisa responder ao que você argumentou.</text>
+</svg>
