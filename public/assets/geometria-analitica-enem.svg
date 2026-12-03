@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Geometria analítica no ENEM</title><desc id="d">Mapa visual com plano cartesiano, distância, ponto médio, inclinação, reta e circunferência.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111b4d"/><stop offset=".55" stop-color="#304b9a"/><stop offset="1" stop-color="#128b81"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-opacity=".27"/></filter></defs>
+<rect width="1600" height="900" rx="36" fill="url(#bg)"/><circle cx="1460" cy="110" r="180" fill="#ffd65a" opacity=".17"/><circle cx="130" cy="790" r="220" fill="#69e4cd" opacity=".12"/>
+<text x="90" y="92" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#8ff0df" letter-spacing="5">MATEMÁTICA • MAPAS DO ENEM</text>
+<text x="90" y="185" font-family="Arial,sans-serif" font-size="70" font-weight="900" fill="#fff">GEOMETRIA ANALÍTICA</text>
+<text x="90" y="247" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#ffd65a">pontos, retas e distâncias</text>
+<g filter="url(#sh)">
+<rect x="90" y="315" width="700" height="420" rx="30" fill="#fff"/>
+<line x1="180" y1="650" x2="700" y2="650" stroke="#273a70" stroke-width="6"/><line x1="310" y1="690" x2="310" y2="380" stroke="#273a70" stroke-width="6"/>
+<line x1="310" y1="650" x2="665" y2="400" stroke="#6b43c1" stroke-width="10"/>
+<circle cx="385" cy="597" r="15" fill="#f04f78"/><circle cx="610" cy="439" r="15" fill="#f04f78"/>
+<line x1="385" y1="597" x2="610" y2="597" stroke="#18a798" stroke-width="5" stroke-dasharray="12 10"/><line x1="610" y1="597" x2="610" y2="439" stroke="#18a798" stroke-width="5" stroke-dasharray="12 10"/>
+<text x="400" y="580" font-family="Arial,sans-serif" font-size="25" font-weight="800" fill="#22304f">Δx</text><text x="625" y="525" font-family="Arial,sans-serif" font-size="25" font-weight="800" fill="#22304f">Δy</text>
+<text x="130" y="370" font-family="Arial,sans-serif" font-size="28" font-weight="900" fill="#3656a8">PLANO CARTESIANO</text>
+<rect x="840" y="315" width="670" height="190" rx="30" fill="#ffd65a"/>
+<text x="885" y="375" font-family="Arial,sans-serif" font-size="28" font-weight="900" fill="#25315e">DISTÂNCIA</text>
+<text x="885" y="440" font-family="Arial,sans-serif" font-size="36" font-weight="900" fill="#151c34">d = √(Δx² + Δy²)</text>
+<rect x="840" y="545" width="315" height="190" rx="30" fill="#c8f3e9"/>
+<text x="880" y="605" font-family="Arial,sans-serif" font-size="27" font-weight="900" fill="#126f67">PONTO MÉDIO</text>
+<text x="880" y="670" font-family="Arial,sans-serif" font-size="31" font-weight="900" fill="#172f39">médias de x e y</text>
+<rect x="1195" y="545" width="315" height="190" rx="30" fill="#d9ccff"/>
+<text x="1235" y="605" font-family="Arial,sans-serif" font-size="27" font-weight="900" fill="#563695">INCLINAÇÃO</text>
+<text x="1235" y="670" font-family="Arial,sans-serif" font-size="36" font-weight="900" fill="#251b3e">m = Δy/Δx</text>
+</g>
+<text x="90" y="835" font-family="Arial,sans-serif" font-size="28" font-weight="800" fill="#fff">desenhe → calcule → confira a escala</text>
+</svg>
