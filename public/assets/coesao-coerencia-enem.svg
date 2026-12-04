@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Coesão e coerência no ENEM</title><desc id="desc">Mapa visual com recursos de ligação, relações lógicas, progressão temática e sentido global</desc>
+<rect width="1600" height="900" fill="#fff8e9"/><rect width="1600" height="118" fill="#182b57"/>
+<text x="82" y="76" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff">MAPAS MENTAIS ENEM • LINGUAGENS</text>
+<text x="80" y="205" font-family="Arial,sans-serif" font-size="70" font-weight="900" fill="#182b57">COESÃO + COERÊNCIA</text>
+<text x="82" y="258" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#e7552c">ligar as partes • construir o sentido</text>
+<rect x="72" y="310" width="450" height="455" rx="34" fill="#e8efff" stroke="#2b61c9" stroke-width="5"/>
+<text x="112" y="374" font-family="Arial,sans-serif" font-size="34" font-weight="900" fill="#2b61c9">COESÃO</text>
+<text x="112" y="420" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#182b57">Como as partes se conectam?</text>
+<g font-family="Arial,sans-serif" font-size="25" fill="#182b57">
+<rect x="110" y="463" width="370" height="60" rx="18" fill="#fff"/><text x="136" y="502" font-weight="700">Pronomes e retomadas</text>
+<rect x="110" y="543" width="370" height="60" rx="18" fill="#fff"/><text x="136" y="582" font-weight="700">Conectivos e relações</text>
+<rect x="110" y="623" width="370" height="60" rx="18" fill="#fff"/><text x="136" y="662" font-weight="700">Elipse e substituição</text>
+<text x="112" y="727" font-size="23" font-weight="900" fill="#e7552c">ligação linguística</text>
+</g>
+<circle cx="800" cy="535" r="104" fill="#ffcf45"/><text x="800" y="520" text-anchor="middle" font-family="Arial,sans-serif" font-size="33" font-weight="900" fill="#182b57">TEXTO</text><text x="800" y="560" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#182b57">as duas juntas</text>
+<path d="M536 535h145" stroke="#e7552c" stroke-width="11"/><path d="M665 513l28 22-28 22" fill="#e7552c"/>
+<path d="M1064 535H919" stroke="#e7552c" stroke-width="11"/><path d="M935 513l-28 22 28 22" fill="#e7552c"/>
+<rect x="1078" y="310" width="450" height="455" rx="34" fill="#e7faef" stroke="#208858" stroke-width="5"/>
+<text x="1118" y="374" font-family="Arial,sans-serif" font-size="34" font-weight="900" fill="#208858">COERÊNCIA</text>
+<text x="1118" y="420" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#182b57">O conjunto faz sentido?</text>
+<g font-family="Arial,sans-serif" font-size="25" fill="#182b57">
+<rect x="1116" y="463" width="370" height="60" rx="18" fill="#fff"/><text x="1142" y="502" font-weight="700">Sem contradição</text>
+<rect x="1116" y="543" width="370" height="60" rx="18" fill="#fff"/><text x="1142" y="582" font-weight="700">Progressão do tema</text>
+<rect x="1116" y="623" width="370" height="60" rx="18" fill="#fff"/><text x="1142" y="662" font-weight="700">Contexto + inferência</text>
+<text x="1118" y="727" font-size="23" font-weight="900" fill="#e7552c">sentido global</text>
+</g>
+<rect x="72" y="808" width="1456" height="58" rx="20" fill="#182b57"/>
+<text x="800" y="847" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#fff">Antes do conectivo, descubra a relação: adição, causa, oposição ou conclusão?</text>
+</svg>
