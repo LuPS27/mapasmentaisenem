@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Sistema digestório no ENEM</title><desc id="desc">Mapa visual do trajeto do alimento, órgãos acessórios, enzimas e absorção intestinal</desc>
+<rect width="1600" height="900" fill="#fff7e8"/><path d="M0 0h1600v118H0z" fill="#5b2ca0"/>
+<text x="88" y="76" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff">MAPAS MENTAIS ENEM • BIOLOGIA</text>
+<text x="86" y="198" font-family="Arial,sans-serif" font-size="72" font-weight="900" fill="#23153d">SISTEMA DIGESTÓRIO</text>
+<text x="88" y="252" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#e14d2a">substrato → transformação → absorção</text>
+<rect x="78" y="306" width="440" height="480" rx="36" fill="#f0dfff" stroke="#5b2ca0" stroke-width="5"/>
+<text x="118" y="370" font-family="Arial,sans-serif" font-size="31" font-weight="900" fill="#5b2ca0">TRAJETO</text>
+<g font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#23153d">
+<circle cx="134" cy="430" r="18" fill="#ffcc33"/><text x="174" y="440">Boca: amido começa</text>
+<path d="M134 458v38" stroke="#e14d2a" stroke-width="8"/><path d="M119 486l15 20 15-20" fill="#e14d2a"/>
+<circle cx="134" cy="542" r="18" fill="#ff896b"/><text x="174" y="552">Estômago: proteínas</text>
+<path d="M134 570v38" stroke="#e14d2a" stroke-width="8"/><path d="M119 598l15 20 15-20" fill="#e14d2a"/>
+<circle cx="134" cy="654" r="18" fill="#59c3b8"/><text x="174" y="664">Delgado: digestão +</text><text x="174" y="699">absorção</text>
+<path d="M134 706v22" stroke="#e14d2a" stroke-width="8"/><path d="M119 718l15 20 15-20" fill="#e14d2a"/>
+<circle cx="134" cy="756" r="18" fill="#70a6ff"/><text x="174" y="766">Grosso: água + sais</text>
+</g>
+<rect x="558" y="306" width="452" height="480" rx="36" fill="#fff" stroke="#e14d2a" stroke-width="5"/>
+<text x="598" y="370" font-family="Arial,sans-serif" font-size="31" font-weight="900" fill="#e14d2a">ÓRGÃOS ACESSÓRIOS</text>
+<g font-family="Arial,sans-serif" fill="#23153d">
+<rect x="602" y="415" width="360" height="86" rx="20" fill="#ffe7a6"/><text x="628" y="454" font-size="26" font-weight="900">Fígado</text><text x="628" y="484" font-size="22">produz bile</text>
+<rect x="602" y="526" width="360" height="86" rx="20" fill="#d9f4d0"/><text x="628" y="565" font-size="26" font-weight="900">Vesícula</text><text x="628" y="595" font-size="22">armazena bile</text>
+<rect x="602" y="637" width="360" height="105" rx="20" fill="#d8efff"/><text x="628" y="676" font-size="26" font-weight="900">Pâncreas</text><text x="628" y="706" font-size="22">enzimas + bicarbonato</text>
+</g>
+<rect x="1050" y="306" width="472" height="480" rx="36" fill="#e5fbf8" stroke="#159a8c" stroke-width="5"/>
+<text x="1090" y="370" font-family="Arial,sans-serif" font-size="31" font-weight="900" fill="#11776d">CONEXÕES-CHAVE</text>
+<g font-family="Arial,sans-serif" fill="#23153d">
+<text x="1094" y="438" font-size="26" font-weight="900">Bile ≠ enzima</text><text x="1094" y="472" font-size="22">emulsifica gorduras</text>
+<text x="1094" y="542" font-size="26" font-weight="900">Lipase</text><text x="1094" y="576" font-size="22">hidrolisa lipídios</text>
+<text x="1094" y="646" font-size="26" font-weight="900">Vilosidades</text><text x="1094" y="680" font-size="22">ampliam a absorção</text>
+<text x="1094" y="750" font-size="24" font-weight="900" fill="#5b2ca0">mecânica ≠ química</text>
+</g>
+<rect x="78" y="822" width="1444" height="52" rx="20" fill="#23153d"/><text x="800" y="858" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#fff">Pergunte: onde ocorre, o que atua, qual produto surge e para onde ele vai?</text>
+</svg>
