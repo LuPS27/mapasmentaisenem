@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Ondas no ENEM</title><desc id="desc">Mapa visual com frequência, período, comprimento, velocidade e fenômenos ondulatórios</desc>
+<rect width="1600" height="900" fill="#f7f4ff"/><rect width="1600" height="118" fill="#2d1b69"/>
+<text x="80" y="76" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff">MAPAS MENTAIS ENEM • FÍSICA</text>
+<text x="78" y="202" font-family="Arial,sans-serif" font-size="74" font-weight="900" fill="#2d1b69">ONDAS</text>
+<text x="80" y="255" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#ef5c3f">fonte → meio → grandezas → fenômeno</text>
+<rect x="70" y="310" width="480" height="454" rx="34" fill="#ebe5ff" stroke="#6b4bd3" stroke-width="5"/>
+<text x="112" y="374" font-family="Arial,sans-serif" font-size="32" font-weight="900" fill="#6b4bd3">GRANDEZAS</text>
+<path d="M110 500 C160 410 220 590 280 500 S400 410 490 500" fill="none" stroke="#ef5c3f" stroke-width="12"/>
+<line x1="160" y1="422" x2="400" y2="422" stroke="#2d1b69" stroke-width="4"/><path d="M160 422l18-10v20zM400 422l-18-10v20z" fill="#2d1b69"/>
+<text x="280" y="405" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#2d1b69">λ</text>
+<line x1="160" y1="500" x2="160" y2="443" stroke="#2d1b69" stroke-width="4"/><text x="125" y="475" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#2d1b69">A</text>
+<text x="112" y="620" font-family="Arial,sans-serif" font-size="27" font-weight="900" fill="#2d1b69">f = 1/T</text>
+<text x="112" y="681" font-family="Arial,sans-serif" font-size="34" font-weight="900" fill="#ef5c3f">v = λ · f</text>
+<text x="112" y="725" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#2d1b69">velocidade depende do meio</text>
+<rect x="590" y="310" width="410" height="454" rx="34" fill="#e8f8ff" stroke="#2287ad" stroke-width="5"/>
+<text x="632" y="374" font-family="Arial,sans-serif" font-size="32" font-weight="900" fill="#2287ad">TIPOS</text>
+<g font-family="Arial,sans-serif" fill="#2d1b69">
+<rect x="630" y="420" width="330" height="90" rx="20" fill="#fff"/><text x="656" y="458" font-size="25" font-weight="900">Mecânicas</text><text x="656" y="488" font-size="21">precisam de meio</text>
+<rect x="630" y="535" width="330" height="90" rx="20" fill="#fff"/><text x="656" y="573" font-size="25" font-weight="900">Eletromagnéticas</text><text x="656" y="603" font-size="21">viajam no vácuo</text>
+<text x="632" y="686" font-size="24" font-weight="900">transversal ou</text><text x="632" y="721" font-size="24" font-weight="900">longitudinal?</text>
+</g>
+<rect x="1040" y="310" width="490" height="454" rx="34" fill="#fff0e9" stroke="#ef5c3f" stroke-width="5"/>
+<text x="1082" y="374" font-family="Arial,sans-serif" font-size="32" font-weight="900" fill="#d94b30">FENÔMENOS</text>
+<g font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#2d1b69">
+<rect x="1080" y="416" width="190" height="62" rx="18" fill="#fff"/><text x="1102" y="455">Reflexão</text>
+<rect x="1295" y="416" width="190" height="62" rx="18" fill="#fff"/><text x="1317" y="455">Refração</text>
+<rect x="1080" y="500" width="190" height="62" rx="18" fill="#fff"/><text x="1102" y="539">Difração</text>
+<rect x="1295" y="500" width="190" height="62" rx="18" fill="#fff"/><text x="1317" y="539">Interferência</text>
+<rect x="1080" y="584" width="190" height="62" rx="18" fill="#fff"/><text x="1102" y="623">Ressonância</text>
+<rect x="1295" y="584" width="190" height="62" rx="18" fill="#fff"/><text x="1317" y="623">Doppler</text>
+<text x="1082" y="710" font-size="23" font-weight="900" fill="#2287ad">identifique a evidência</text>
+</g>
+<rect x="70" y="812" width="1460" height="56" rx="20" fill="#2d1b69"/>
+<text x="800" y="849" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#fff">Ao mudar de meio: a frequência permanece; velocidade e λ podem mudar.</text>
+</svg>
