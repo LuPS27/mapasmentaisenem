@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Cinética química no ENEM</title><desc id="desc">Mapa visual com colisões, energia de ativação, catalisador e fatores que alteram a velocidade</desc>
+<rect width="1600" height="900" fill="#fffaf0"/><rect width="1600" height="118" fill="#193c3a"/>
+<text x="80" y="76" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff">MAPAS MENTAIS ENEM • QUÍMICA</text>
+<text x="78" y="202" font-family="Arial,sans-serif" font-size="70" font-weight="900" fill="#193c3a">CINÉTICA QUÍMICA</text>
+<text x="80" y="255" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#e95d36">fator → colisões eficazes → velocidade</text>
+<rect x="70" y="310" width="470" height="450" rx="34" fill="#e8f7f0" stroke="#24906f" stroke-width="5"/>
+<text x="112" y="374" font-family="Arial,sans-serif" font-size="32" font-weight="900" fill="#1d795e">COLISÕES EFICAZES</text>
+<circle cx="180" cy="505" r="52" fill="#ffcf4f"/><circle cx="420" cy="505" r="52" fill="#ec6a49"/>
+<path d="M245 505h110" stroke="#193c3a" stroke-width="12"/><path d="M338 483l28 22-28 22" fill="#193c3a"/>
+<text x="112" y="612" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#193c3a">energia suficiente</text>
+<text x="112" y="653" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#193c3a">+ orientação adequada</text>
+<text x="112" y="713" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#e95d36">nem toda colisão reage</text>
+<rect x="580" y="310" width="455" height="450" rx="34" fill="#eef0ff" stroke="#5f63c4" stroke-width="5"/>
+<text x="620" y="374" font-family="Arial,sans-serif" font-size="32" font-weight="900" fill="#5155b1">ENERGIA</text>
+<path d="M625 650 C700 650 710 450 805 430 C900 450 910 590 990 590" fill="none" stroke="#e95d36" stroke-width="10"/>
+<path d="M625 650 C720 650 740 535 805 520 C880 535 900 590 990 590" fill="none" stroke="#24906f" stroke-width="10" stroke-dasharray="18 12"/>
+<line x1="805" y1="430" x2="805" y2="650" stroke="#193c3a" stroke-width="3" stroke-dasharray="8 8"/>
+<text x="640" y="695" font-family="Arial,sans-serif" font-size="23" font-weight="900" fill="#e95d36">sem catalisador</text>
+<text x="640" y="728" font-family="Arial,sans-serif" font-size="23" font-weight="900" fill="#24906f">com catalisador</text>
+<rect x="1075" y="310" width="455" height="450" rx="34" fill="#fff0e9" stroke="#e95d36" stroke-width="5"/>
+<text x="1115" y="374" font-family="Arial,sans-serif" font-size="32" font-weight="900" fill="#d94b2c">FATORES</text>
+<g font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#193c3a">
+<rect x="1115" y="415" width="375" height="58" rx="17" fill="#fff"/><text x="1140" y="453">Temperatura</text>
+<rect x="1115" y="492" width="375" height="58" rx="17" fill="#fff"/><text x="1140" y="530">Concentração / pressão</text>
+<rect x="1115" y="569" width="375" height="58" rx="17" fill="#fff"/><text x="1140" y="607">Superfície de contato</text>
+<rect x="1115" y="646" width="375" height="58" rx="17" fill="#fff"/><text x="1140" y="684">Catalisador</text>
+</g>
+<rect x="70" y="812" width="1460" height="56" rx="20" fill="#193c3a"/>
+<text x="800" y="849" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#fff">Cinética = rapidez. Equilíbrio e rendimento final são outras perguntas.</text>
+</svg>
