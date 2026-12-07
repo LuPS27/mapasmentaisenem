@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Repertório na redação do ENEM</title><desc id="desc">Mapa visual com correção, pertinência, contexto, conexão e análise do repertório</desc>
+<rect width="1600" height="900" fill="#fff8ed"/><rect width="1600" height="118" fill="#402151"/>
+<text x="80" y="76" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff">MAPAS MENTAIS ENEM • REDAÇÃO</text>
+<text x="78" y="200" font-family="Arial,sans-serif" font-size="65" font-weight="900" fill="#402151">REPERTÓRIO SEM DECORAR</text>
+<text x="80" y="253" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#df5738">conhecimento que trabalha no argumento</text>
+<rect x="70" y="306" width="1460" height="96" rx="28" fill="#402151"/>
+<text x="800" y="366" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#fff">referência → contexto → conexão → análise</text>
+<g font-family="Arial,sans-serif">
+<rect x="70" y="450" width="270" height="270" rx="34" fill="#efe4f5" stroke="#80549a" stroke-width="5"/>
+<text x="205" y="525" text-anchor="middle" font-size="29" font-weight="900" fill="#80549a">1. CORRETO</text>
+<text x="205" y="580" text-anchor="middle" font-size="22" font-weight="700" fill="#402151">sem inventar</text><text x="205" y="615" text-anchor="middle" font-size="22" font-weight="700" fill="#402151">autoria ou dado</text>
+<rect x="365" y="450" width="270" height="270" rx="34" fill="#e7f0ff" stroke="#3b73c8" stroke-width="5"/>
+<text x="500" y="525" text-anchor="middle" font-size="29" font-weight="900" fill="#3b73c8">2. PERTINENTE</text>
+<text x="500" y="580" text-anchor="middle" font-size="22" font-weight="700" fill="#402151">ligado ao recorte</text><text x="500" y="615" text-anchor="middle" font-size="22" font-weight="700" fill="#402151">do tema</text>
+<rect x="660" y="450" width="270" height="270" rx="34" fill="#e8f7ee" stroke="#2d9061" stroke-width="5"/>
+<text x="795" y="525" text-anchor="middle" font-size="29" font-weight="900" fill="#2d9061">3. EXPLICADO</text>
+<text x="795" y="580" text-anchor="middle" font-size="22" font-weight="700" fill="#402151">contexto claro</text><text x="795" y="615" text-anchor="middle" font-size="22" font-weight="700" fill="#402151">para o leitor</text>
+<rect x="955" y="450" width="270" height="270" rx="34" fill="#fff0e8" stroke="#df5738" stroke-width="5"/>
+<text x="1090" y="525" text-anchor="middle" font-size="29" font-weight="900" fill="#d64a2d">4. CONECTADO</text>
+<text x="1090" y="580" text-anchor="middle" font-size="22" font-weight="700" fill="#402151">relação explícita</text><text x="1090" y="615" text-anchor="middle" font-size="22" font-weight="700" fill="#402151">com o argumento</text>
+<rect x="1250" y="450" width="280" height="270" rx="34" fill="#fff5cf" stroke="#c79318" stroke-width="5"/>
+<text x="1390" y="525" text-anchor="middle" font-size="29" font-weight="900" fill="#a8790e">5. PRODUTIVO</text>
+<text x="1390" y="580" text-anchor="middle" font-size="22" font-weight="700" fill="#402151">ajuda a explicar</text><text x="1390" y="615" text-anchor="middle" font-size="22" font-weight="700" fill="#402151">ou demonstrar</text>
+</g>
+<rect x="70" y="812" width="1460" height="56" rx="20" fill="#402151"/>
+<text x="800" y="849" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#fff">Se retirar a referência, o argumento perde algo? Se não, ela está decorativa.</text>
+</svg>
