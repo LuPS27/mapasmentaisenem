@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Imperialismo no ENEM</title><desc id="desc">Mapa visual com interesses, formas de dominação, discursos e resistências na África e na Ásia</desc>
+<rect width="1600" height="900" fill="#fff7ea"/><rect width="1600" height="118" fill="#3c244d"/>
+<text x="80" y="76" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff">MAPAS MENTAIS ENEM • HISTÓRIA</text>
+<text x="78" y="202" font-family="Arial,sans-serif" font-size="70" font-weight="900" fill="#3c244d">IMPERIALISMO</text>
+<text x="80" y="255" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#d95738">poder • discursos • resistências</text>
+<rect x="70" y="310" width="450" height="454" rx="34" fill="#f0e5f5" stroke="#79508e" stroke-width="5"/>
+<text x="110" y="374" font-family="Arial,sans-serif" font-size="32" font-weight="900" fill="#79508e">INTERESSES</text>
+<g font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#3c244d">
+<rect x="108" y="416" width="374" height="60" rx="18" fill="#fff"/><text x="134" y="455">Matérias-primas</text>
+<rect x="108" y="496" width="374" height="60" rx="18" fill="#fff"/><text x="134" y="535">Rotas estratégicas</text>
+<rect x="108" y="576" width="374" height="60" rx="18" fill="#fff"/><text x="134" y="615">Mercados e capital</text>
+<rect x="108" y="656" width="374" height="60" rx="18" fill="#fff"/><text x="134" y="695">Prestígio nacional</text>
+</g>
+<rect x="575" y="310" width="450" height="454" rx="34" fill="#fff0e4" stroke="#d95738" stroke-width="5"/>
+<text x="615" y="374" font-family="Arial,sans-serif" font-size="32" font-weight="900" fill="#c64a2f">DOMINAÇÃO</text>
+<g font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#3c244d">
+<text x="615" y="446">Colônias e protetorados</text>
+<text x="615" y="505">Tratados desiguais</text>
+<text x="615" y="564">Trabalho e impostos</text>
+<text x="615" y="623">Racismo “científico”</text>
+<text x="615" y="682">“Missão civilizadora”</text>
+</g>
+<rect x="1080" y="310" width="450" height="454" rx="34" fill="#e8f7ee" stroke="#2d8e61" stroke-width="5"/>
+<text x="1120" y="374" font-family="Arial,sans-serif" font-size="32" font-weight="900" fill="#2d8e61">RESISTÊNCIAS</text>
+<g font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#3c244d">
+<rect x="1118" y="416" width="374" height="60" rx="18" fill="#fff"/><text x="1144" y="455">Guerras e revoltas</text>
+<rect x="1118" y="496" width="374" height="60" rx="18" fill="#fff"/><text x="1144" y="535">Alianças e diplomacia</text>
+<rect x="1118" y="576" width="374" height="60" rx="18" fill="#fff"/><text x="1144" y="615">Evasão e negociação</text>
+<rect x="1118" y="656" width="374" height="60" rx="18" fill="#fff"/><text x="1144" y="695">Preservação cultural</text>
+</g>
+<path d="M520 535h55M1025 535h55" stroke="#d95738" stroke-width="10"/>
+<rect x="70" y="812" width="1460" height="56" rx="20" fill="#3c244d"/>
+<text x="800" y="849" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#fff">contexto → interesse → domínio → justificativa → resistência → consequência</text>
+</svg>
