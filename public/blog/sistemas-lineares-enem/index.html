@@ -1,0 +1,402 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistemas lineares no ENEM: como montar e resolver</title><meta name="description" content="Aprenda sistemas lineares no ENEM: tradução do enunciado, substituição, adição, interpretação gráfica, classificação e exemplos resolvidos."><link rel="canonical" href="https://mmenem.exponha.com/blog/sistemas-lineares-enem/"><link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="article"><meta property="og:title" content="Sistemas lineares no ENEM: como montar e resolver problemas"><meta property="og:description" content="Aprenda sistemas lineares no ENEM: tradução do enunciado, substituição, adição, interpretação gráfica, classificação e exemplos resolvidos."><meta property="og:url" content="https://mmenem.exponha.com/blog/sistemas-lineares-enem/"><meta property="og:image" content="https://mmenem.exponha.com/assets/sistemas-lineares-enem.svg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sistemas lineares no ENEM: como montar e resolver problemas","description":"Aprenda sistemas lineares no ENEM: tradução do enunciado, substituição, adição, interpretação gráfica, classificação e exemplos resolvidos.","image":"https://mmenem.exponha.com/assets/sistemas-lineares-enem.svg","datePublished":"2026-12-11","dateModified":"2026-12-11","author":{"@type":"Organization","name":"Mapas Mentais ENEM"},"publisher":{"@type":"Organization","name":"Mapas Mentais ENEM","url":"https://mmenem.exponha.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://mmenem.exponha.com/blog/sistemas-lineares-enem/"},"keywords":["sistemas lineares no ENEM","sistema de equações","método da adição","método da substituição","interpretação gráfica"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://mmenem.exponha.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://mmenem.exponha.com/#blog"},{"@type":"ListItem","position":3,"name":"Sistemas lineares no ENEM","item":"https://mmenem.exponha.com/blog/sistemas-lineares-enem/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O que é um sistema linear?","acceptedAnswer":{"@type":"Answer","text":"É um conjunto de equações lineares que devem ser satisfeitas simultaneamente pelas mesmas incógnitas."}},{"@type":"Question","name":"Quando usar substituição ou adição?","acceptedAnswer":{"@type":"Answer","text":"A substituição é conveniente quando uma variável já está isolada ou pode ser isolada facilmente. A adição é eficiente quando coeficientes iguais ou opostos permitem eliminar uma variável."}},{"@type":"Question","name":"O que a solução representa no gráfico?","acceptedAnswer":{"@type":"Answer","text":"Em um sistema 2x2, cada equação representa uma reta e a solução comum é o ponto de interseção entre elas."}},{"@type":"Question","name":"Como saber se um sistema não tem solução?","acceptedAnswer":{"@type":"Answer","text":"Um sistema 2x2 não tem solução quando as retas são paralelas e distintas; algebricamente, a eliminação produz uma igualdade impossível."}},{"@type":"Question","name":"Como conferir a resposta de um sistema linear?","acceptedAnswer":{"@type":"Answer","text":"Substitua os valores encontrados em todas as equações e verifique também se unidades, sinais e restrições do contexto foram respeitados."}}]}</script>
+</head><body><div class="wrap"><header class="top"><div class="brand"><span class="logo">MM</span> MAPAS MENTAIS ENEM</div><nav class="nav"><a href="/">INÍCIO</a><a href="/#blog">BLOG</a></nav></header></div>
+<main class="article"><p class="eyebrow">MATEMÁTICA • ÁLGEBRA • MODELAGEM</p>
+<h1>Sistemas lineares no ENEM: como montar e resolver problemas</h1>
+<p class="meta">Publicado e atualizado em 11 de dezembro de 2026 • 13 min de leitura</p>
+<img src="/assets/sistemas-lineares-enem.svg" alt="Mapa visual de sistemas lineares no ENEM com enunciado, incógnitas, equações, método e verificação" width="1600" height="900">
+
+<p><strong>Duas compras, dois preços totais e dois valores desconhecidos: quando as informações precisam funcionar ao mesmo tempo, você provavelmente está diante de um sistema linear.</strong></p>
+
+<p>Em problemas de <strong>sistemas lineares no ENEM</strong>, a conta costuma ser a parte mais curta. O verdadeiro desafio é transformar o texto em equações, escolher as incógnitas corretas e interpretar o resultado sem perder unidades ou restrições.</p>
+
+<p>A Matriz de Referência do Enem publicada pelo Inep em 17 de julho de 2026 inclui sistemas de equações entre os conhecimentos algébrico-geométricos de Matemática. Este guia organiza o tema como um processo de modelagem, resolução e conferência.</p>
+
+<div class="callout"><strong>Mapa essencial:</strong> situação → incógnitas → equações → método → solução → verificação.</div>
+
+<h2>O que é um sistema linear?</h2>
+
+<p>Um sistema linear é um conjunto de equações de primeiro grau que devem ser satisfeitas simultaneamente. Em um sistema com duas incógnitas, buscamos um par de valores que torne verdadeiras as duas equações.</p>
+
+<p>Exemplo:</p>
+
+<p><strong>x + y = 10</strong><br><strong>2x + 3y = 24</strong></p>
+
+<p>A primeira equação sozinha tem infinitas soluções: (0,10), (1,9), (2,8) e muitas outras. A segunda também. A solução do sistema precisa pertencer às duas relações. Nesse caso, x = 6 e y = 4, pois:</p>
+
+<ul>
+<li>6 + 4 = 10;</li>
+<li>2 · 6 + 3 · 4 = 24.</li>
+</ul>
+
+<h2>Por que sistemas aparecem em problemas contextualizados?</h2>
+
+<p>Um sistema é útil quando duas ou mais condições descrevem as mesmas quantidades desconhecidas. Contextos comuns incluem:</p>
+
+<ul>
+<li>preços de produtos e valor total;</li>
+<li>quantidades de ingressos e arrecadação;</li>
+<li>misturas com concentrações diferentes;</li>
+<li>distâncias, velocidades e tempos;</li>
+<li>produção e consumo de recursos;</li>
+<li>comparação de planos ou tarifas;</li>
+<li>interseção de trajetórias ou tendências.</li>
+</ul>
+
+<p>Isso não significa que o tema apareça sempre do mesmo modo. A prova pode fornecer tabela, gráfico, texto ou diagrama e pedir apenas a montagem, a solução ou a interpretação.</p>
+
+<h2>Primeiro passo: escolha as incógnitas</h2>
+
+<p>Defina claramente o que cada letra representa, incluindo a unidade.</p>
+
+<p><strong>Exemplo:</strong> em uma venda de ingressos:</p>
+
+<ul>
+<li>x = número de ingressos inteiros;</li>
+<li>y = número de ingressos de meia-entrada.</li>
+</ul>
+
+<p>Se você usar x para preço em uma linha e para quantidade em outra, o sistema perde sentido. Escrever a definição antes das equações reduz esse erro.</p>
+
+<h2>Segundo passo: traduza cada informação</h2>
+
+<p>Algumas expressões ajudam:</p>
+
+<table>
+<thead><tr><th>Frase</th><th>Tradução algébrica</th></tr></thead>
+<tbody>
+<tr><td>Total de 40 itens</td><td>x + y = 40</td></tr>
+<tr><td>O dobro de x mais y</td><td>2x + y</td></tr>
+<tr><td>x custa R$ 8 e y custa R$ 5</td><td>8x + 5y</td></tr>
+<tr><td>x é 3 unidades maior que y</td><td>x = y + 3</td></tr>
+<tr><td>A diferença entre x e y é 12</td><td>x − y = 12, se x for o maior</td></tr>
+<tr><td>Há duas vezes mais x que y</td><td>x = 2y</td></tr>
+</tbody>
+</table>
+
+<p>A expressão “duas vezes mais” pode ser ambígua em linguagem cotidiana. Em questões matemáticas bem formuladas, observe os dados, o gráfico e as alternativas para confirmar a relação pretendida.</p>
+
+<h2>Exemplo completo: ingressos</h2>
+
+<p>Uma sessão vendeu 50 ingressos. O ingresso inteiro custava R$ 30 e a meia-entrada, R$ 15. A arrecadação foi R$ 1.050. Quantos ingressos de cada tipo foram vendidos?</p>
+
+<p>Defina:</p>
+
+<ul>
+<li>x = quantidade de inteiras;</li>
+<li>y = quantidade de meias.</li>
+</ul>
+
+<p>Quantidade total:</p>
+<p><strong>x + y = 50</strong></p>
+
+<p>Valor arrecadado:</p>
+<p><strong>30x + 15y = 1.050</strong></p>
+
+<p>Dividindo a segunda equação por 15:</p>
+<p><strong>2x + y = 70</strong></p>
+
+<p>Subtraindo a primeira da segunda:</p>
+<p><strong>x = 20</strong></p>
+
+<p>Então y = 30. A conferência dá 20 + 30 = 50 e 30 · 20 + 15 · 30 = 1.050.</p>
+
+<p>Perceba que a resposta não é apenas (20,30). Ela significa 20 inteiras e 30 meias.</p>
+
+<h2>Método da substituição</h2>
+
+<p>A substituição é prática quando uma incógnita já está isolada ou pode ser isolada facilmente.</p>
+
+<p>Considere:</p>
+
+<p><strong>x + y = 18</strong><br><strong>3x + 2y = 44</strong></p>
+
+<p>Da primeira equação:</p>
+<p><strong>y = 18 − x</strong></p>
+
+<p>Substitua na segunda:</p>
+<p><strong>3x + 2(18 − x) = 44</strong></p>
+
+<p>Então:</p>
+<p><strong>3x + 36 − 2x = 44 → x = 8</strong></p>
+
+<p>Voltando à primeira:</p>
+<p><strong>y = 18 − 8 = 10</strong></p>
+
+<h3>Quando a substituição é conveniente?</h3>
+
+<ul>
+<li>uma variável aparece com coeficiente 1 ou −1;</li>
+<li>uma equação já está no formato y = expressão;</li>
+<li>o problema fornece diretamente uma relação como x = 2y + 5.</li>
+</ul>
+
+<h2>Método da adição ou eliminação</h2>
+
+<p>O objetivo é somar ou subtrair equações para eliminar uma variável.</p>
+
+<p>Considere:</p>
+
+<p><strong>2x + 3y = 19</strong><br><strong>2x − y = 7</strong></p>
+
+<p>Subtraindo a segunda equação da primeira:</p>
+<p><strong>4y = 12 → y = 3</strong></p>
+
+<p>Substituindo em 2x − y = 7:</p>
+<p><strong>2x − 3 = 7 → x = 5</strong></p>
+
+<p>Se os coeficientes não forem opostos, multiplique uma ou ambas as equações por números adequados. Multiplicar todos os termos de uma equação por um número não nulo preserva seu conjunto de soluções.</p>
+
+<h3>Exemplo com preparação</h3>
+
+<p><strong>2x + y = 11</strong><br><strong>3x − 2y = 4</strong></p>
+
+<p>Multiplique a primeira equação por 2:</p>
+<p><strong>4x + 2y = 22</strong></p>
+
+<p>Some com a segunda:</p>
+<p><strong>7x = 26 → x = 26/7</strong></p>
+
+<p>Nem toda solução precisa ser inteira. O contexto decide se uma fração é aceitável. Para massa, comprimento ou preço, pode fazer sentido; para número de pessoas, provavelmente indica erro de modelagem ou dados incompatíveis com a interpretação.</p>
+
+<h2>Método gráfico: a solução é uma interseção</h2>
+
+<p>Cada equação linear com duas incógnitas representa uma reta no plano cartesiano. Resolver o sistema significa encontrar o ponto comum às retas.</p>
+
+<ul>
+<li><strong>uma interseção:</strong> uma solução;</li>
+<li><strong>retas paralelas distintas:</strong> nenhuma solução;</li>
+<li><strong>retas coincidentes:</strong> infinitas soluções.</li>
+</ul>
+
+<p>Essa interpretação conecta sistemas ao guia de <a href="/blog/geometria-analitica-enem/">Geometria Analítica no ENEM</a>.</p>
+
+<h2>Classificação dos sistemas</h2>
+
+<h3>Sistema possível e determinado (SPD)</h3>
+
+<p>Tem exatamente uma solução. Graficamente, as retas se cruzam em um ponto.</p>
+
+<p><strong>x + y = 5</strong><br><strong>x − y = 1</strong></p>
+
+<p>A solução é x = 3 e y = 2.</p>
+
+<h3>Sistema possível e indeterminado (SPI)</h3>
+
+<p>Tem infinitas soluções. Uma equação é equivalente à outra.</p>
+
+<p><strong>x + 2y = 6</strong><br><strong>2x + 4y = 12</strong></p>
+
+<p>A segunda é o dobro da primeira. Elas representam a mesma reta.</p>
+
+<h3>Sistema impossível (SI)</h3>
+
+<p>Não tem solução. As equações impõem condições incompatíveis.</p>
+
+<p><strong>x + y = 4</strong><br><strong>2x + 2y = 10</strong></p>
+
+<p>Se dobrássemos a primeira, obteríamos 2x + 2y = 8, não 10. As retas são paralelas e distintas.</p>
+
+<h2>O que aparece durante a eliminação?</h2>
+
+<p>Ao eliminar variáveis, o resultado revela a classificação:</p>
+
+<ul>
+<li><strong>0 = 0:</strong> as equações são dependentes e há infinitas soluções, considerando o sistema completo;</li>
+<li><strong>0 = número não nulo:</strong> contradição, portanto não há solução;</li>
+<li><strong>variável = número:</strong> há um valor determinado para continuar a resolução.</li>
+</ul>
+
+<p>Não trate 0 = 0 como “resposta zero”. É uma identidade que indica redundância entre as equações.</p>
+
+<h2>Exemplo: compra de dois produtos</h2>
+
+<p>Duas canetas e três cadernos custam R$ 54. Quatro canetas e um caderno custam R$ 38. Qual é o preço de cada item?</p>
+
+<p>Defina c como preço da caneta e d como preço do caderno:</p>
+
+<p><strong>2c + 3d = 54</strong><br><strong>4c + d = 38</strong></p>
+
+<p>Da segunda, d = 38 − 4c. Substituindo:</p>
+
+<p><strong>2c + 3(38 − 4c) = 54</strong><br>
+<strong>2c + 114 − 12c = 54</strong><br>
+<strong>−10c = −60 → c = 6</strong></p>
+
+<p>Logo, d = 38 − 24 = 14. Conferindo: 2 · 6 + 3 · 14 = 54.</p>
+
+<h2>Exemplo: mistura</h2>
+
+<p>Deseja-se obter 10 litros de uma solução a 30% misturando soluções a 20% e 50%. Quantos litros de cada uma usar?</p>
+
+<p>Defina:</p>
+
+<ul>
+<li>x = litros da solução a 20%;</li>
+<li>y = litros da solução a 50%.</li>
+</ul>
+
+<p>Volume total:</p>
+<p><strong>x + y = 10</strong></p>
+
+<p>Quantidade de soluto:</p>
+<p><strong>0,20x + 0,50y = 0,30 · 10</strong></p>
+
+<p>Substituindo x = 10 − y:</p>
+<p><strong>0,20(10 − y) + 0,50y = 3</strong></p>
+
+<p>Assim, 2 − 0,20y + 0,50y = 3, então 0,30y = 1 e y = 10/3 litros. Logo, x = 20/3 litros.</p>
+
+<p>A soma é 10 litros e a concentração final fica entre 20% e 50%, como deveria. Essa estimativa ajuda a detectar respostas impossíveis.</p>
+
+<p>Revise concentração em <a href="/blog/solucoes-quimicas-enem/">Soluções químicas no ENEM</a>.</p>
+
+<h2>Exemplo: comparação de planos</h2>
+
+<p>Um plano A cobra R$ 40 fixos mais R$ 2 por unidade utilizada. Um plano B cobra R$ 10 fixos mais R$ 5 por unidade. Quando os custos são iguais?</p>
+
+<p>Escreva:</p>
+
+<p><strong>A(x) = 40 + 2x</strong><br><strong>B(x) = 10 + 5x</strong></p>
+
+<p>No ponto de igualdade:</p>
+<p><strong>40 + 2x = 10 + 5x</strong></p>
+
+<p>Portanto, 30 = 3x e x = 10. Ambos custam R$ 60.</p>
+
+<p>Aqui, o “sistema” pode ser resolvido igualando duas funções. Veja o guia de <a href="/blog/funcoes-enem/">Funções no ENEM</a> para aprofundar a leitura gráfica.</p>
+
+<h2>Sistemas com três incógnitas</h2>
+
+<p>Em um sistema 3×3, três equações relacionam três incógnitas. A lógica continua a mesma: eliminar uma variável para obter um sistema menor e repetir o processo.</p>
+
+<p>Exemplo estrutural:</p>
+
+<p><strong>x + y + z = 12</strong><br>
+<strong>2x − y + z = 7</strong><br>
+<strong>x + 2y − z = 6</strong></p>
+
+<p>Você pode subtrair a primeira das outras para eliminar x em duas linhas. Depois resolve o sistema 2×2 em y e z e retorna para encontrar x.</p>
+
+<p>No ENEM, a interpretação e a modelagem podem ser mais importantes do que aplicar uma fórmula de determinante. Escolha o método que deixa as contas mais simples.</p>
+
+<h2>Matrizes e escalonamento</h2>
+
+<p>Um sistema pode ser representado por uma matriz aumentada. Operações elementares nas linhas correspondem a trocar equações, multiplicar uma equação por número não nulo ou somar múltiplos de equações.</p>
+
+<p>O escalonamento organiza essas operações para produzir zeros e resolver de baixo para cima. É especialmente útil em sistemas maiores, mas não é obrigatório para todo problema 2×2.</p>
+
+<p>Material educacional do Portal do Professor do MEC relaciona matrizes, determinantes e resolução de sistemas lineares a situações-problema.</p>
+
+<h2>Como escolher o método mais rápido</h2>
+
+<table>
+<thead><tr><th>Situação</th><th>Método conveniente</th></tr></thead>
+<tbody>
+<tr><td>Uma variável já está isolada</td><td>Substituição</td></tr>
+<tr><td>Coeficientes opostos aparecem</td><td>Adição</td></tr>
+<tr><td>É preciso interpretar encontro de retas</td><td>Gráfico</td></tr>
+<tr><td>Sistema maior e organizado em linhas</td><td>Escalonamento</td></tr>
+<tr><td>Alternativas numéricas simples</td><td>Teste com verificação, quando eficiente</td></tr>
+</tbody>
+</table>
+
+<p>O melhor método é o que reduz o risco de erro e mantém o significado do problema visível.</p>
+
+<h2>Como verificar a resposta</h2>
+
+<ol>
+<li>Substitua os valores em <strong>todas</strong> as equações.</li>
+<li>Confirme as unidades.</li>
+<li>Verifique restrições: quantidade inteira, valor não negativo, limite de capacidade.</li>
+<li>Compare a ordem de grandeza com os dados.</li>
+<li>Responda exatamente o que foi pedido.</li>
+</ol>
+
+<p>Um par pode satisfazer a álgebra, mas ser inadequado ao contexto. Não existem −3 ingressos vendidos, por exemplo.</p>
+
+<h2>Erros comuns</h2>
+
+<ul>
+<li>usar a mesma letra para grandezas diferentes;</li>
+<li>somar preços quando deveria multiplicar preço por quantidade;</li>
+<li>montar apenas uma equação para duas incógnitas;</li>
+<li>trocar o sinal ao passar um termo;</li>
+<li>multiplicar apenas parte de uma equação;</li>
+<li>encontrar uma variável e esquecer a outra;</li>
+<li>aceitar solução negativa ou fracionária sem avaliar o contexto;</li>
+<li>confundir retas paralelas com coincidentes;</li>
+<li>não testar a resposta nas equações originais.</li>
+</ul>
+
+<h2>Roteiro para resolver na prova</h2>
+
+<ol>
+<li><strong>Marque os totais e relações</strong> no enunciado.</li>
+<li><strong>Defina as incógnitas</strong> com nome e unidade.</li>
+<li><strong>Escreva uma equação para cada condição independente.</strong></li>
+<li><strong>Simplifique</strong> coeficientes quando possível.</li>
+<li><strong>Escolha substituição, adição, gráfico ou escalonamento.</strong></li>
+<li><strong>Resolva sem arredondar cedo.</strong></li>
+<li><strong>Confira e interprete.</strong></li>
+</ol>
+
+<div class="callout"><strong>Pergunta-chave:</strong> quais valores fazem todas as informações do enunciado serem verdadeiras ao mesmo tempo?</div>
+
+<h2>Conexões para revisar</h2>
+
+<ul>
+<li><a href="/blog/funcoes-enem/">Funções:</a> equações, gráficos e encontro de relações.</li>
+<li><a href="/blog/geometria-analitica-enem/">Geometria Analítica:</a> retas e pontos de interseção.</li>
+<li><a href="/blog/razao-proporcao-enem/">Razão e proporção:</a> tradução de relações entre grandezas.</li>
+<li><a href="/blog/porcentagem-enem/">Porcentagem:</a> problemas de mistura e composição.</li>
+<li><a href="/blog/eliminar-alternativas-enem/">Eliminação de alternativas:</a> teste, unidade e coerência.</li>
+</ul>
+
+<h2>Revisão ativa em 30 minutos</h2>
+
+<ol>
+<li>Explique o que significa “solução comum”.</li>
+<li>Resolva um sistema por substituição.</li>
+<li>Resolva o mesmo sistema por adição.</li>
+<li>Desenhe os três casos gráficos: uma, nenhuma e infinitas soluções.</li>
+<li>Modele um problema de preços sem consultar exemplos.</li>
+<li>Cheque a resposta nas equações originais.</li>
+<li>Registre falhas no <a href="/blog/caderno-de-erros-enem/">caderno de erros</a>.</li>
+</ol>
+
+<h2>Conclusão: modele antes de calcular</h2>
+
+<p>Sistemas lineares organizam condições que precisam ser verdadeiras simultaneamente. A resolução pode usar substituição, adição, gráfico ou escalonamento, mas todos os métodos dependem de uma modelagem correta.</p>
+
+<p>Na prova, siga a sequência <strong>incógnitas → equações → método → solução → contexto</strong>. Ela evita que uma conta certa responda a uma pergunta que não foi feita.</p>
+
+<h2>Perguntas frequentes</h2>
+
+<h3>O que é um sistema linear?</h3>
+<p>É um conjunto de equações lineares que precisa ser satisfeito simultaneamente pelas mesmas incógnitas.</p>
+
+<h3>Quando usar substituição ou adição?</h3>
+<p>Use substituição quando uma variável estiver fácil de isolar e adição quando coeficientes permitirem eliminar uma variável.</p>
+
+<h3>O que a solução representa no gráfico?</h3>
+<p>Em um sistema 2×2, é o ponto de interseção das retas.</p>
+
+<h3>Como saber se não há solução?</h3>
+<p>As retas são paralelas e distintas; algebricamente, surge uma igualdade impossível.</p>
+
+<h3>Como conferir a resposta?</h3>
+<p>Substitua os valores em todas as equações e verifique unidades e restrições do contexto.</p>
+
+<h2>Fontes oficiais e institucionais</h2>
+<ul>
+<li><a href="https://www.gov.br/inep/pt-br/centrais-de-conteudo/acervo-linha-editorial/publicacoes-institucionais/avaliacoes-e-exames-da-educacao-basica/matrizes-de-referencia-enem" rel="noopener">Inep — Matrizes de Referência do Enem</a>, publicada em 17 de julho de 2026.</li>
+<li><a href="https://download.inep.gov.br/download/enem/matriz_referencia.pdf" rel="noopener">Inep — Matriz de Referência de Matemática e suas Tecnologias</a>, conhecimentos algébrico-geométricos.</li>
+<li><a href="https://portaldoprofessor.mec.gov.br/storage/materiais/0000012764.pdf" rel="noopener">MEC — Matemática e Lógica: sistemas lineares e resolução de problemas</a>.</li>
+<li><a href="https://educapes.capes.gov.br/handle/capes/600555" rel="noopener">CAPES — Recurso curricular sobre matrizes e sistemas lineares</a>, publicado em 2021.</li>
+</ul>
+</main><footer class="footer"><div class="wrap">Mapas Mentais ENEM • Conteúdo educacional para revisão ativa</div></footer></body></html>
