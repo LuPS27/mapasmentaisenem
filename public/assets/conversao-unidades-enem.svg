@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Conversão de unidades no ENEM</title><desc id="desc">Mapa visual relacionando comprimento, área, volume, capacidade, tempo e velocidade.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#092e3d"/><stop offset="1" stop-color="#0d6b72"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="13" stdDeviation="17" flood-opacity=".26"/></filter></defs>
+<rect width="1600" height="900" fill="url(#bg)"/><circle cx="1450" cy="100" r="230" fill="#ffcf68" opacity=".12"/><circle cx="120" cy="820" r="260" fill="#59d8ca" opacity=".12"/>
+<text x="110" y="125" fill="#ffcf68" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="4">MATEMÁTICA • ENEM</text>
+<text x="110" y="215" fill="#fff" font-family="Arial,sans-serif" font-size="63" font-weight="800">Conversão de unidades</text>
+<text x="110" y="275" fill="#cde9ec" font-family="Arial,sans-serif" font-size="29">converta a dimensão, não apenas o número</text>
+<g filter="url(#s)" font-family="Arial,sans-serif">
+<rect x="90" y="365" width="320" height="280" rx="32" fill="#fff"/><text x="135" y="430" fill="#0b5360" font-size="27" font-weight="800">COMPRIMENTO</text><text x="135" y="495" fill="#173e49" font-size="46" font-weight="800">1 m</text><text x="135" y="545" fill="#55727a" font-size="27">= 100 cm</text><text x="135" y="595" fill="#2aa99c" font-size="22">fator linear</text>
+<rect x="455" y="365" width="320" height="280" rx="32" fill="#fff"/><text x="500" y="430" fill="#0b5360" font-size="27" font-weight="800">ÁREA</text><text x="500" y="495" fill="#173e49" font-size="46" font-weight="800">1 m²</text><text x="500" y="545" fill="#55727a" font-size="27">= 10.000 cm²</text><text x="500" y="595" fill="#e49430" font-size="22">fator ao quadrado</text>
+<rect x="820" y="365" width="320" height="280" rx="32" fill="#fff"/><text x="865" y="430" fill="#0b5360" font-size="27" font-weight="800">VOLUME</text><text x="865" y="495" fill="#173e49" font-size="46" font-weight="800">1 m³</text><text x="865" y="545" fill="#55727a" font-size="27">= 1.000 L</text><text x="865" y="595" fill="#7b69d7" font-size="22">fator ao cubo</text>
+<rect x="1185" y="365" width="325" height="280" rx="32" fill="#fff"/><text x="1230" y="430" fill="#0b5360" font-size="27" font-weight="800">VELOCIDADE</text><text x="1230" y="495" fill="#173e49" font-size="42" font-weight="800">72 km/h</text><text x="1230" y="545" fill="#55727a" font-size="27">= 20 m/s</text><text x="1230" y="595" fill="#e35f70" font-size="22">comprimento ÷ tempo</text>
+</g>
+<rect x="335" y="735" width="930" height="82" rx="41" fill="#ffcf68"/><text x="800" y="787" text-anchor="middle" fill="#123d46" font-family="Arial" font-size="29" font-weight="800">Escreva as unidades e cancele os fatores.</text></svg>
