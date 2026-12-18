@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Primeira pessoa na redação do ENEM</title><desc id="desc">Comparação entre a expressão eu acho e uma tese argumentativa objetiva.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172554"/><stop offset="1" stop-color="#4c1d95"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-opacity=".28"/></filter></defs>
+<rect width="1600" height="900" fill="url(#bg)"/><circle cx="1450" cy="120" r="230" fill="#f0abfc" opacity=".09"/><circle cx="130" cy="820" r="260" fill="#60a5fa" opacity=".10"/>
+<text x="105" y="125" fill="#f0abfc" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="5">REDAÇÃO • DÚVIDA FREQUENTE</text>
+<text x="105" y="220" fill="#fff" font-family="Arial,sans-serif" font-size="68" font-weight="800">Pode usar primeira pessoa</text><text x="105" y="295" fill="#fff" font-family="Arial,sans-serif" font-size="68" font-weight="800">na redação do ENEM?</text>
+<g filter="url(#s)">
+<rect x="105" y="405" width="590" height="240" rx="34" fill="#fff" opacity=".94"/><text x="400" y="465" text-anchor="middle" fill="#be123c" font-family="Arial,sans-serif" font-size="28" font-weight="800">FÓRMULA DISPENSÁVEL</text><text x="400" y="545" text-anchor="middle" fill="#475569" font-family="Arial,sans-serif" font-size="45" font-weight="700">“Eu acho que...”</text><text x="400" y="595" text-anchor="middle" fill="#64748b" font-family="Arial,sans-serif" font-size="23">opinião sem justificativa</text>
+<rect x="815" y="405" width="680" height="240" rx="34" fill="#a7f3d0"/><text x="1155" y="465" text-anchor="middle" fill="#064e3b" font-family="Arial,sans-serif" font-size="28" font-weight="800">ESCOLHA MAIS OBJETIVA</text><text x="1155" y="535" text-anchor="middle" fill="#064e3b" font-family="Arial,sans-serif" font-size="39" font-weight="800">TESE + ARGUMENTOS</text><text x="1155" y="592" text-anchor="middle" fill="#065f46" font-family="Arial,sans-serif" font-size="23">posição • evidência • explicação</text>
+</g>
+<path d="M710 525h78" stroke="#fff" stroke-width="8" opacity=".8"/><path d="m800 525-28-18v36z" fill="#fff" opacity=".8"/>
+<rect x="320" y="715" width="960" height="105" rx="52" fill="#fff" opacity=".96"/><text x="800" y="780" text-anchor="middle" fill="#172554" font-family="Arial,sans-serif" font-size="34" font-weight="800">NÃO É O PRONOME: É A QUALIDADE DA ARGUMENTAÇÃO</text>
+</svg>
