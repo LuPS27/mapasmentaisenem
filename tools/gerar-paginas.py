@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Gera a home, /blog/ e as paginas /materias/<area>/ a partir de tools/guias.json.
+Uso: python3 tools/gerar-paginas.py   (na raiz do repositorio)"""
+import json,re,os,html
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P=lambda *a:os.path.join(R,*a)
+G=json.load(open(P('tools','guias.json'),encoding='utf-8'))
+SITE='https://mmenem.exponha.com'
+AREAS=[
+ dict(slug='matematica',nome='Matemática',emoji='📐',cor='var(--blue)',txt='Funções, porcentagem, geometria, probabilidade e estatística com raciocínio visual.',keys=['MATEMÁTICA']),
+ dict(slug='linguagens',nome='Linguagens',emoji='📖',cor='var(--pink)',txt='Interpretação, gêneros textuais, semântica, figuras de linguagem e variação linguística.',keys=['LINGUAGENS']),
+ dict(slug='natureza',nome='Ciências da Natureza',emoji='🧪',cor='var(--green)',txt='Biologia, Química e Física conectadas a fenômenos do dia a dia.',keys=['BIOLOGIA','QUÍMICA','FÍSICA','NATUREZA','CIÊNCIAS DA NATUREZA']),
+ dict(slug='humanas',nome='Ciências Humanas',emoji='🌎',cor='var(--yellow)',txt='História, Geografia, Sociologia e Filosofia: processos, conceitos e contextos.',keys=['GEOGRAFIA','HISTÓRIA','SOCIOLOGIA','FILOSOFIA','HUMANAS','CIÊNCIAS HUMANAS']),
+ dict(slug='redacao',nome='Redação',emoji='✍️',cor='var(--lav)',txt='Competências, repertório, tese, proposta de intervenção e erros comuns.',keys=['REDAÇÃO']),
+ dict(slug='estrategia',nome='Estratégia e Planejamento',emoji='🎯',cor='var(--orange)',txt='Cronograma, simulados, caderno de erros, tempo de prova e dicas do ENEM 2026.',keys=['ESTRATÉGIA','ESTRATÉGIA DE PROVA','PLANEJAMENTO','ENEM 2026','DÚVIDAS FREQUENTES','REVISÃO ATIVA']),
+]
+def area_de(g):
+    k=g['eyebrow'].split('•')[0].strip()
+    for a in AREAS:
+        if k in a['keys']: return a
+    raise SystemExit('Sem area para: '+g['eyebrow'])
+for g in G: g['area']=area_de(g)
+por={a['slug']:[g for g in G if g['area'] is a] for a in AREAS}
+e=html.escape
+def card(g):
+    return ('<article class="card" style="--accent:%s"><div class="eyebrow">%s</div><h3>%s</h3><p>%s</p><a href="%s">Ler guia completo</a></article>'
+            %(g['area']['cor'],g['eyebrow'],g['title'],g['desc'],g['href']))
+def head(title,desc,url,extra=''):
+    return ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><link rel="stylesheet" href="/styles.css?v=4"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd934"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Mapas Mentais ENEM"><meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s/assets/hero.svg"><meta name="twitter:card" content="summary_large_image">%s</head>'
+            %(e(title),e(desc),url,e(title),e(desc),url,SITE,extra))
+HEADER='<header class="top"><a class="brand" href="/"><span class="logo">MM</span> MAPAS MENTAIS ENEM</a><nav class="nav"><a href="/#materias">MATÉRIAS</a><a href="/#como">COMO FUNCIONA</a><a href="/blog/">TODOS OS GUIAS</a></nav></header>'
+def footer():
+    links=' • '.join('<a href="/materias/%s/">%s</a>'%(a['slug'],a['nome']) for a in AREAS)
+    return '<footer><div class="wrap"><strong>Mapas Mentais ENEM</strong> • Conteúdo educativo para estudantes<br>%s • <a href="/blog/">Todos os guias</a></div></footer>'%links
+def page(h,body):
+    return h+'<body><div class="wrap">'+HEADER+'<main>'+body+'</main></div>'+footer()+'</body></html>'
+def chips(ativo=None):
+    s=''.join('<a class="chip%s" href="/materias/%s/" style="--accent:%s"><span>%s</span>%s<b>%d</b></a>'%(' on' if a['slug']==ativo else '',a['slug'],a['cor'],a['emoji'],a['nome'],len(por[a['slug']])) for a in AREAS)
+    return '<nav class="chips" aria-label="Matérias">'+s+'</nav>'
+# ---- SVG do mapa mental (hero)
+def node(x,y,w,txt,cor):
+    return ('<g class="n"><rect x="%d" y="%d" width="%d" height="58" rx="16" fill="#111"/><rect x="%d" y="%d" width="%d" height="58" rx="16" fill="%s" stroke="#111" stroke-width="3"/><text x="%d" y="%d" text-anchor="middle" font-size="21" font-weight="800" fill="#111">%s</text></g>'
+            %(x+5,y+6,w,x,y,w,cor,x+w//2,y+37,txt))
+N=[(30,40,170,'Matemática','#2e8fea',(115,69)),(400,30,170,'Linguagens','#ff7096',(485,59)),(0,232,190,'Natureza','#6dd285',(95,261)),(410,240,170,'Humanas','#ffd934',(495,269)),(50,430,170,'Redação','#cfc4ff',(135,459)),(375,425,190,'Estratégia','#ff9f43',(470,454))]
+paths=''.join('<path d="M300 260 L%d %d" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9"/>'%(n[5][0],n[5][1]) for n in N)
+SVG=('<svg class="mapa" viewBox="0 0 600 520" role="img" aria-label="Mapa mental do ENEM ligando Matemática, Linguagens, Natureza, Humanas, Redação e Estratégia">'
+ +paths+'<circle cx="305" cy="266" r="74" fill="#111"/><circle cx="300" cy="260" r="74" fill="#ffd934" stroke="#111" stroke-width="3"/><text x="300" y="272" text-anchor="middle" font-size="38" font-weight="900" fill="#111">ENEM</text>'
+ +''.join(node(*n[:5]) for n in N)+'</svg>')
+# ---- HOME
+DEST=['cronograma-de-estudos-enem','como-interpretar-enunciados-enem','caderno-de-erros-enem','repertorio-redacao-enem','funcoes-enem','interpretacao-de-texto-enem']
+dest=[next(g for g in G if g['href']=='/blog/%s/'%d+'' or g['href']=='/blog/%s/'%d) for d in DEST]
+areas_html=''.join('<a class="area" href="/materias/%s/" style="--accent:%s"><span class="ico">%s</span><h3>%s</h3><p>%s</p><span class="go"><b>%d guias</b> <i>→</i></span></a>'%(a['slug'],a['cor'],a['emoji'],a['nome'],a['txt'],len(por[a['slug']])) for a in AREAS)
+home=('<section class="hero"><div><span class="pill">%d GUIAS • 6 ÁREAS • GRÁTIS</span><h1>Estude o ENEM <span class="underline">conectando</span> ideias.</h1><p class="lead">Mapas mentais e guias objetivos para entender os conceitos, ligar um assunto ao outro e revisar sem decorar listas.</p><div class="ctas"><a class="btn" href="#materias">Escolher matéria</a><a class="btn alt" href="/blog/">Ver todos os guias</a></div></div><div class="art">%s</div></section>'
+ '<section id="materias" class="section"><h2>Escolha sua matéria</h2><p class="sub">Cada área reúne os guias organizados por tema.</p><div class="areas">%s</div></section>'
+ '<section id="como" class="section"><h2>Como funciona</h2><ol class="steps"><li><b>1</b><h3>Escolha o tema</h3><p>Comece pela matéria em que você sente mais dificuldade.</p></li><li><b>2</b><h3>Monte o mapa</h3><p>Ligue conceitos, causas e exemplos em vez de copiar resumos.</p></li><li><b>3</b><h3>Revise ativamente</h3><p>Explique sem olhar, corrija e registre seus erros.</p></li></ol></section>'
+ '<section class="section"><div class="rowh"><h2>Guias para começar</h2><a class="more" href="/blog/">Ver todos os %d →</a></div><div class="grid">%s</div></section>'
+ '<section class="section"><div class="band"><h2>Pronto para estudar com mais clareza?</h2><p>Escolha uma área e abra o primeiro guia agora.</p><a class="btn" href="#materias">Ver matérias</a></div></section>'
+ )%(len(G),SVG,areas_html,len(G),''.join(card(g) for g in dest))
+raw=open(P('public','index.html'),encoding='utf-8').read()
+hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=4').replace('styles.css?v=2','styles.css?v=4')
+hd=re.sub(r'<title>.*?</title>','<title>Mapas Mentais ENEM | Guias e mapas mentais por matéria</title>',hd)
+open(P('public','index.html'),'w',encoding='utf-8').write(page(hd,home))
+# ---- /blog/
+raw=open(P('public','blog','index.html'),encoding='utf-8').read()
+hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=4').replace('styles.css?v=2','styles.css?v=4')
+secs=''.join('<section id="%s" class="section sec"><h2><span>%s</span> %s <small>%d guias</small></h2><div class="grid">%s</div></section>'%(a['slug'],a['emoji'],a['nome'],len(por[a['slug']]),''.join(card(g) for g in sorted(por[a['slug']],key=lambda g:(g['eyebrow'],g['title'])))) for a in AREAS)
+blog='<div class="pagehead"><div class="eyebrow">BIBLIOTECA</div><h1>Todos os guias do ENEM</h1><p class="lead">%d guias organizados por área. Escolha uma matéria para ir direto ao que importa.</p>%s</div>%s'%(len(G),chips(),secs)
+open(P('public','blog','index.html'),'w',encoding='utf-8').write(page(hd,blog))
+# ---- /materias/<area>/
+urls=[]
+for a in AREAS:
+    url='%s/materias/%s/'%(SITE,a['slug']);urls.append(url)
+    desc='%d guias de %s para o ENEM: %s'%(len(por[a['slug']]),a['nome'],a['txt'])
+    # agrupa por assunto
+    subs={}
+    for g in sorted(por[a['slug']],key=lambda g:(g['eyebrow'],g['title'])):
+        subs.setdefault(g['eyebrow'].split('•')[0].strip(),[]).append(g)
+    if len(subs)>1:
+        body=''.join('<h2 class="subh">%s <small>%d</small></h2><div class="grid">%s</div>'%(k.capitalize() if k.isupper() else k,len(v),''.join(card(g) for g in v)) for k,v in subs.items())
+    else:
+        body='<div class="grid">%s</div>'%''.join(card(g) for g in por[a['slug']])
+    pg='<div class="pagehead" style="--accent:%s"><nav class="crumb" aria-label="Você está em"><a href="/">Início</a> / <a href="/blog/">Guias</a> / %s</nav><h1><span class="ico">%s</span> %s no ENEM</h1><p class="lead">%s</p>%s</div><section class="section">%s</section>'%(a['cor'],a['nome'],a['emoji'],a['nome'],a['txt'],chips(a['slug']),body)
+    os.makedirs(P('public','materias',a['slug']),exist_ok=True)
+    open(P('public','materias',a['slug'],'index.html'),'w',encoding='utf-8').write(page(head('%s no ENEM: guias e mapas mentais'%a['nome'],desc,url),pg))
+# ---- sitemaps
+for f in (P('public','sitemap.xml'),P('sitemap.xml')):
+    s=open(f,encoding='utf-8').read()
+    for u in urls:
+        if u not in s: s=s.replace('</urlset>','<url><loc>%s</loc></url>\n</urlset>'%u)
+    open(f,'w',encoding='utf-8').write(s)
+print('ok',len(G),'guias',{a['slug']:len(por[a['slug']]) for a in AREAS})
