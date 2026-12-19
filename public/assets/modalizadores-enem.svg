@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Modalizadores no ENEM</title><desc id="desc">Escala de compromisso com talvez, provavelmente e certamente, representando possibilidade, probabilidade e certeza.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#312e81"/><stop offset="1" stop-color="#701a75"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-opacity=".28"/></filter></defs>
+<rect width="1600" height="900" fill="url(#bg)"/><circle cx="1430" cy="130" r="235" fill="#f0abfc" opacity=".10"/><circle cx="140" cy="830" r="250" fill="#67e8f9" opacity=".08"/>
+<text x="105" y="125" fill="#f0abfc" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="5">LINGUAGENS • EFEITOS DE SENTIDO</text>
+<text x="105" y="220" fill="#fff" font-family="Arial,sans-serif" font-size="68" font-weight="800">Modalizadores no ENEM</text><text x="105" y="292" fill="#fff" font-family="Arial,sans-serif" font-size="48" font-weight="700">certeza, dúvida e opinião</text>
+<g filter="url(#s)" font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="105" y="420" width="410" height="205" rx="34" fill="#bae6fd"/><text x="310" y="485" fill="#0c4a6e" font-size="28" font-weight="800">POSSIBILIDADE</text><text x="310" y="555" fill="#082f49" font-size="46" font-weight="800">TALVEZ</text><text x="310" y="594" fill="#075985" font-size="21">baixo compromisso</text>
+<rect x="595" y="420" width="410" height="205" rx="34" fill="#fde68a"/><text x="800" y="485" fill="#78350f" font-size="28" font-weight="800">PROBABILIDADE</text><text x="800" y="555" fill="#451a03" font-size="40" font-weight="800">PROVAVELMENTE</text><text x="800" y="594" fill="#92400e" font-size="21">cautela argumentativa</text>
+<rect x="1085" y="420" width="410" height="205" rx="34" fill="#a7f3d0"/><text x="1290" y="485" fill="#064e3b" font-size="28" font-weight="800">CERTEZA</text><text x="1290" y="555" fill="#064e3b" font-size="42" font-weight="800">CERTAMENTE</text><text x="1290" y="594" fill="#065f46" font-size="21">forte compromisso</text>
+</g>
+<path d="M180 700h1240" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/><path d="m1440 700-38-24v48z" fill="#fff" opacity=".8"/><text x="800" y="770" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="31" font-weight="800">A FORÇA DA AFIRMAÇÃO MUDA</text>
+</svg>
