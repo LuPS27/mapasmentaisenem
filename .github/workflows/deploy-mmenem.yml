@@ -1,0 +1,96 @@
+# Publica a pasta public/ em https://mmenem.exponha.com (HostGator) sempre que ela muda na main.
+# Usa uma conta FTP exclusiva, limitada à pasta do subdomínio, por FTPS (FTP com TLS).
+# Credenciais em Settings > Secrets and variables > Actions: FTP_SERVER, FTP_USER, FTP_PASSWORD.
+# Antes de enviar, baixa o que está no ar e guarda como backup (artefato, 14 dias).
+# Não apaga nada no servidor (sem --delete). Permissões: arquivos 644 e pastas 755.
+name: Publicar mmenem
+
+on:
+  push:
+    branches: [main]
+    paths: ['public/**', '.github/workflows/deploy-mmenem.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-mmenem
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      SITE: https://mmenem.exponha.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir credenciais
+        run: |
+          for v in FTP_SERVER FTP_USER FTP_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::error::Falta o secret $v"; exit 1; fi
+          done
+
+      - name: Padronizar permissões
+        run: |
+          find public -type f -exec chmod 644 {} \;
+          find public -type d -exec chmod 755 {} \;
+
+      - name: Instalar lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Backup do que está no ar
+        run: |
+          mkdir -p backup
+          lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_SERVER" <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate yes
+          set net:max-retries 3
+          set net:timeout 30
+          mirror --parallel=3 / backup/
+          quit
+          LFTP
+          echo "Arquivos no backup: $(find backup -type f | wc -l)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup-site-antes-do-deploy
+          path: backup
+          retention-days: 14
+          include-hidden-files: true
+          if-no-files-found: warn
+
+      - name: Enviar o site
+        run: |
+          lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_SERVER" <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate yes
+          set net:max-retries 3
+          set net:timeout 30
+          set mirror:set-permissions yes
+          mirror -R --parallel=3 --verbose --exclude-glob .DS_Store ./public/ /
+          quit
+          LFTP
+
+      - name: Conferir o site no ar
+        run: |
+          UA="Mozilla/5.0 (compatible; SiteCheck/1.0)"
+          sleep 5
+          { grep -o '<loc>[^<]*</loc>' public/sitemap.xml | sed 's/<[^>]*>//g'; echo "$SITE/robots.txt"; echo "$SITE/404.html"; } > urls.txt
+          fail=0
+          while read -r u; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -A "$UA" "$u")
+            echo "$code $u"
+            [ "$code" = "200" ] || { [ "$u" = "$SITE/404.html" ] && [ "$code" = "404" ]; } || fail=1
+          done < urls.txt
+          http=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -A "$UA" "http://mmenem.exponha.com/")
+          echo "HTTP -> $http"
+          case "$http" in 301*https://*) ;; *) fail=1;; esac
+          if [ "$fail" = "1" ]; then echo "::error::Alguma verificação falhou"; exit 1; fi
