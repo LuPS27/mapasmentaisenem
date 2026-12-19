@@ -180,3 +180,23 @@ footer a{font-weight:700;text-underline-offset:3px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
+
+/* Busca, trilha e relacionados */
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.search{display:flex;gap:10px;margin:22px 0 0;max-width:620px}
+.search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 18px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);box-shadow:3px 4px 0 var(--ink)}
+.search input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.search .btn{padding:11px 20px;cursor:pointer;font-family:inherit}
+#materias .search{margin:-6px 0 28px}
+.nada{font-size:18px;font-weight:700;margin:30px 0}
+.article .crumb{margin:0 0 6px}
+.article .rel{margin-top:56px;padding-top:8px;border-top:3px solid var(--ink)}
+.article .rel .card p,.article .rel .card h3{color:inherit}
+.article .rel .card h3{margin-top:10px}
+.article .rel .card a{text-decoration:none;font-size:14px}
+.article .rel>p a{font-weight:800}
+.article .rel .grid{grid-template-columns:1fr}
+.chip.on b{color:var(--ink)}
+@media(max-width:800px){.nav a{padding:11px 10px}.search{flex-direction:column}.search .btn{width:100%}}
+.article .rel>p{margin-top:22px}
