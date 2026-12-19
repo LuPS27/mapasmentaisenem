@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Território e territorialidade no ENEM</title><desc id="desc">Mapa conceitual conectando espaço, poder, controle, identidade e fronteiras.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3f1d0b"/><stop offset="1" stop-color="#064e3b"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-opacity=".28"/></filter></defs>
+<rect width="1600" height="900" fill="url(#bg)"/><circle cx="1430" cy="120" r="230" fill="#fbbf24" opacity=".10"/><circle cx="140" cy="830" r="250" fill="#34d399" opacity=".09"/>
+<text x="105" y="125" fill="#fcd34d" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="5">GEOGRAFIA • PODER • ESPAÇO</text>
+<text x="105" y="220" fill="#fff" font-family="Arial,sans-serif" font-size="65" font-weight="800">Território e territorialidade</text><text x="105" y="292" fill="#fff" font-family="Arial,sans-serif" font-size="48" font-weight="700">no ENEM</text>
+<g filter="url(#s)" font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="585" y="380" width="430" height="170" rx="85" fill="#fbbf24"/><text x="800" y="452" fill="#451a03" font-size="38" font-weight="800">TERRITÓRIO</text><text x="800" y="500" fill="#78350f" font-size="23">espaço + relações de poder</text>
+<rect x="105" y="650" width="310" height="125" rx="28" fill="#bae6fd"/><text x="260" y="705" fill="#0c4a6e" font-size="27" font-weight="800">CONTROLE</text><text x="260" y="744" fill="#075985" font-size="20">leis • recursos</text>
+<rect x="455" y="650" width="310" height="125" rx="28" fill="#ddd6fe"/><text x="610" y="705" fill="#4c1d95" font-size="27" font-weight="800">IDENTIDADE</text><text x="610" y="744" fill="#5b21b6" font-size="20">memória • pertencimento</text>
+<rect x="835" y="650" width="310" height="125" rx="28" fill="#a7f3d0"/><text x="990" y="705" fill="#064e3b" font-size="27" font-weight="800">FRONTEIRAS</text><text x="990" y="744" fill="#065f46" font-size="20">limites • contatos</text>
+<rect x="1185" y="650" width="310" height="125" rx="28" fill="#fecdd3"/><text x="1340" y="705" fill="#881337" font-size="27" font-weight="800">CONFLITOS</text><text x="1340" y="744" fill="#9f1239" font-size="20">usos • interesses</text>
+</g>
+<g stroke="#fff" stroke-width="6" opacity=".65"><path d="M700 545 300 642"/><path d="M760 550 625 642"/><path d="M840 550 975 642"/><path d="M900 545 1300 642"/></g>
+<rect x="1050" y="135" width="440" height="135" rx="30" fill="#fff" opacity=".95"/><text x="1270" y="188" text-anchor="middle" fill="#064e3b" font-family="Arial,sans-serif" font-size="25" font-weight="800">PERGUNTA-CHAVE</text><text x="1270" y="232" text-anchor="middle" fill="#334155" font-family="Arial,sans-serif" font-size="24">quem controla o espaço?</text>
+</svg>
