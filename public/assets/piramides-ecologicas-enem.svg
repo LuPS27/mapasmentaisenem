@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Pirâmides ecológicas no ENEM</title><desc id="desc">Pirâmide em quatro níveis, dos produtores aos consumidores terciários, mostrando redução da energia.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#052e16"/><stop offset="1" stop-color="#0f172a"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-opacity=".28"/></filter></defs>
+<rect width="1600" height="900" fill="url(#bg)"/><circle cx="1420" cy="120" r="230" fill="#bef264" opacity=".09"/><circle cx="140" cy="840" r="260" fill="#22d3ee" opacity=".08"/>
+<text x="100" y="120" fill="#a3e635" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="5">BIOLOGIA • ECOLOGIA</text>
+<text x="100" y="205" fill="#fff" font-family="Arial,sans-serif" font-size="67" font-weight="800">Pirâmides ecológicas</text><text x="100" y="278" fill="#fff" font-family="Arial,sans-serif" font-size="52" font-weight="700">energia, biomassa e números</text>
+<g filter="url(#s)" font-family="Arial,sans-serif" font-weight="800" text-anchor="middle">
+<path d="M675 355h250l45 92H630z" fill="#fb7185"/><text x="800" y="412" fill="#4c0519" font-size="22">CONSUMIDORES TERCIÁRIOS</text>
+<path d="M630 465h340l55 100H575z" fill="#fbbf24"/><text x="800" y="527" fill="#451a03" font-size="25">CONSUMIDORES SECUNDÁRIOS</text>
+<path d="M575 583h450l65 108H510z" fill="#38bdf8"/><text x="800" y="650" fill="#082f49" font-size="28">CONSUMIDORES PRIMÁRIOS</text>
+<path d="M510 709h580l80 120H430z" fill="#84cc16"/><text x="800" y="782" fill="#1a2e05" font-size="34">PRODUTORES</text>
+</g>
+<path d="M1190 790V385" stroke="#fff" stroke-width="7" opacity=".65"/><path d="m1190 370-18 30h36z" fill="#fff" opacity=".65"/><text x="1230" y="600" transform="rotate(-90 1230 600)" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="700">ENERGIA DISPONÍVEL DIMINUI</text>
+<rect x="1040" y="150" width="430" height="115" rx="28" fill="#fff" opacity=".95"/><text x="1255" y="197" text-anchor="middle" fill="#0f172a" font-family="Arial,sans-serif" font-size="23" font-weight="800">LEIA A GRANDEZA</text><text x="1255" y="235" text-anchor="middle" fill="#334155" font-family="Arial,sans-serif" font-size="22">energia • massa • indivíduos</text>
+</svg>
