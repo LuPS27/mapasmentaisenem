@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Ciclo de estudos para o ENEM</title><desc id="desc">Ciclo visual com diagnóstico, conteúdo, questões, correção, revisão e ajuste.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#431407"/><stop offset="1" stop-color="#7c2d12"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-opacity=".28"/></filter></defs>
+<rect width="1600" height="900" fill="url(#bg)"/><circle cx="1450" cy="120" r="230" fill="#fbbf24" opacity=".12"/><circle cx="140" cy="830" r="260" fill="#fb923c" opacity=".10"/>
+<text x="105" y="125" fill="#fdba74" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="5">PLANEJAMENTO • ROTINA FLEXÍVEL</text>
+<text x="105" y="220" fill="#fff" font-family="Arial,sans-serif" font-size="67" font-weight="800">Ciclo de estudos</text><text x="105" y="292" fill="#fff" font-family="Arial,sans-serif" font-size="52" font-weight="700">para o ENEM</text>
+<g filter="url(#s)" font-family="Arial,sans-serif" text-anchor="middle" font-weight="800">
+<circle cx="800" cy="555" r="118" fill="#fbbf24"/><text x="800" y="545" fill="#451a03" font-size="32">PRÓXIMA</text><text x="800" y="588" fill="#451a03" font-size="32">AÇÃO</text>
+<rect x="130" y="430" width="260" height="110" rx="28" fill="#bae6fd"/><text x="260" y="498" fill="#0c4a6e" font-size="25">DIAGNÓSTICO</text>
+<rect x="300" y="690" width="260" height="110" rx="28" fill="#ddd6fe"/><text x="430" y="758" fill="#4c1d95" font-size="25">CONTEÚDO</text>
+<rect x="670" y="735" width="260" height="110" rx="28" fill="#a7f3d0"/><text x="800" y="803" fill="#064e3b" font-size="25">QUESTÕES</text>
+<rect x="1040" y="690" width="260" height="110" rx="28" fill="#fecdd3"/><text x="1170" y="758" fill="#881337" font-size="25">CORREÇÃO</text>
+<rect x="1210" y="430" width="260" height="110" rx="28" fill="#fde68a"/><text x="1340" y="498" fill="#78350f" font-size="25">REVISÃO</text>
+<rect x="670" y="340" width="260" height="110" rx="28" fill="#fff"/><text x="800" y="408" fill="#7c2d12" font-size="25">AJUSTE</text>
+</g>
+<g stroke="#fff" stroke-width="6" fill="none" opacity=".65"><path d="M390 485 Q520 360 670 390"/><path d="M930 390 Q1090 350 1210 450"/><path d="M1340 540 Q1350 650 1300 690"/><path d="M1040 760 Q980 800 930 795"/><path d="M670 795 Q610 800 560 755"/><path d="M300 720 Q200 650 240 540"/></g>
+<text x="1120" y="205" fill="#fff" font-family="Arial,sans-serif" font-size="25" font-weight="700">PERDEU UM DIA?</text><text x="1120" y="245" fill="#fdba74" font-family="Arial,sans-serif" font-size="29" font-weight="800">RETOME DE ONDE PAROU</text>
+</svg>
