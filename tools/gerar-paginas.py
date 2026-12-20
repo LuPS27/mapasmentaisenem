@@ -4,6 +4,7 @@ Uso: python3 tools/gerar-paginas.py   (na raiz do repositorio)"""
 import json,re,os,html
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P=lambda *a:os.path.join(R,*a)
+VOLTAR='<script data-auto>(function(){var a=document.querySelector("a.voltar");if(!a)return;a.addEventListener("click",function(e){var r=document.referrer;if(r&&r.indexOf(location.origin)===0&&history.length>1){e.preventDefault();history.back()}})})()</script>'
 G=json.load(open(P('tools','guias.json'),encoding='utf-8'))
 SITE='https://mmenem.exponha.com'
 AREAS=[
@@ -26,7 +27,7 @@ def card(g):
     return ('<article class="card" style="--accent:%s"><div class="eyebrow">%s</div><h3>%s</h3><p>%s</p><a href="%s">Ler guia completo</a></article>'
             %(g['area']['cor'],g['eyebrow'],g['title'],g['desc'],g['href']))
 def head(title,desc,url,extra=''):
-    return ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><link rel="stylesheet" href="/styles.css?v=5"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd934"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Mapas Mentais ENEM"><meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s/assets/hero.svg"><meta name="twitter:card" content="summary_large_image">%s</head>'
+    return ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><link rel="stylesheet" href="/styles.css?v=6"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd934"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Mapas Mentais ENEM"><meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s/assets/hero.svg"><meta name="twitter:card" content="summary_large_image">%s</head>'
             %(e(title),e(desc),url,e(title),e(desc),url,SITE,extra))
 HEADER='<header class="top"><a class="brand" href="/"><span class="logo">MM</span> MAPAS MENTAIS ENEM</a><nav class="nav"><a href="/#materias">MATÉRIAS</a><a href="/#como">COMO FUNCIONA</a><a href="/blog/">TODOS OS GUIAS</a></nav></header>'
 def footer():
@@ -59,12 +60,12 @@ home=('<section class="hero"><div><span class="pill">%d GUIAS • 6 ÁREAS • G
  '<section class="section"><div class="band"><h2>Pronto para estudar com mais clareza?</h2><p>Escolha uma área e abra o primeiro guia agora.</p><a class="btn" href="#materias">Ver matérias</a></div></section>'
  )%(len(G),SVG,areas_html,len(G),''.join(card(g) for g in dest))
 raw=open(P('public','index.html'),encoding='utf-8').read()
-hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=5').replace('styles.css?v=2','styles.css?v=4')
+hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=6').replace('styles.css?v=2','styles.css?v=4')
 hd=re.sub(r'<title>.*?</title>','<title>Mapas Mentais ENEM | Guias e mapas mentais por matéria</title>',hd)
 open(P('public','index.html'),'w',encoding='utf-8').write(page(hd,home))
 # ---- /blog/
 raw=open(P('public','blog','index.html'),encoding='utf-8').read()
-hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=5').replace('styles.css?v=2','styles.css?v=4')
+hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=6').replace('styles.css?v=2','styles.css?v=4')
 secs=''.join('<section id="%s" class="section sec"><h2><span>%s</span> %s <small>%d guias</small></h2><div class="grid">%s</div></section>'%(a['slug'],a['emoji'],a['nome'],len(por[a['slug']]),''.join(card(g) for g in sorted(por[a['slug']],key=lambda g:(g['eyebrow'],g['title'])))) for a in AREAS)
 blog='<div class="pagehead"><div class="eyebrow">BIBLIOTECA</div><h1>Todos os guias do ENEM</h1><p class="lead">%d guias organizados por área. Escolha uma matéria ou busque pelo assunto.</p>%s%s</div><p id="nada" class="nada" hidden></p>%s'%(len(G),SEARCH,chips(),secs)
 open(P('public','blog','index.html'),'w',encoding='utf-8').write(page(hd,blog).replace('</body>',JS+'</body>'))
@@ -81,9 +82,9 @@ for a in AREAS:
         body=''.join('<h2 class="subh">%s <small>%d</small></h2><div class="grid">%s</div>'%(k.capitalize() if k.isupper() else k,len(v),''.join(card(g) for g in v)) for k,v in subs.items())
     else:
         body='<div class="grid">%s</div>'%''.join(card(g) for g in por[a['slug']])
-    pg='<div class="pagehead" style="--accent:%s"><nav class="crumb" aria-label="Trilha de navegação"><a href="/">Início</a> / <a href="/blog/">Guias</a> / %s</nav><h1><span class="ico">%s</span> %s no ENEM</h1><p class="lead">%s</p>%s</div><section class="section">%s</section>'%(a['cor'],a['nome'],a['emoji'],a['nome'],a['txt'],chips(a['slug']),body)
+    pg='<div class="pagehead" style="--accent:%s"><a class="voltar" data-auto href="/blog/" aria-label="Voltar para a página anterior">&larr; Voltar</a><nav class="crumb" aria-label="Trilha de navegação"><a href="/">Início</a> / <a href="/blog/">Guias</a> / %s</nav><h1><span class="ico">%s</span> %s no ENEM</h1><p class="lead">%s</p>%s</div><section class="section">%s</section>'%(a['cor'],a['nome'],a['emoji'],a['nome'],a['txt'],chips(a['slug']),body)
     os.makedirs(P('public','materias',a['slug']),exist_ok=True)
-    open(P('public','materias',a['slug'],'index.html'),'w',encoding='utf-8').write(page(head('%s no ENEM: guias e mapas mentais'%a['nome'],desc,url),pg))
+    open(P('public','materias',a['slug'],'index.html'),'w',encoding='utf-8').write(page(head('%s no ENEM: guias e mapas mentais'%a['nome'],desc,url),pg).replace('</body>',VOLTAR+'</body>'))
 # ---- sitemaps
 for f in (P('public','sitemap.xml'),P('sitemap.xml')):
     s=open(f,encoding='utf-8').read()
@@ -105,8 +106,12 @@ for a in AREAS:
         t=re.sub(r'<footer>.*?</footer>',footer(),t,count=1,flags=re.S)
         t=re.sub(r'<nav class="crumb" data-auto[^>]*>.*?</nav>','',t,flags=re.S)
         t=re.sub(r'<aside class="rel" data-auto>.*?</aside>','',t,flags=re.S)
+        t=re.sub(r'<a class="voltar" data-auto[^>]*>.*?</a>','',t,flags=re.S)
+        t=re.sub(r'<script data-auto>.*?</script>','',t,flags=re.S)
         crumb='<nav class="crumb" data-auto aria-label="Trilha de navegação"><a href="/">Início</a> / <a href="/materias/%s/">%s</a></nav>'%(a['slug'],a['nome'])
-        t=t.replace('<main class="article">','<main class="article">'+crumb,1)
+        voltar='<a class="voltar" data-auto href="/materias/%s/" aria-label="Voltar para a página anterior">&larr; Voltar</a>'%a['slug']
+        t=t.replace('<main class="article">','<main class="article">'+voltar+crumb,1)
+        t=t.replace('</body>',VOLTAR+'</body>',1)
         rel=[lst[(i+k)%len(lst)] for k in (1,2,3) if len(lst)>k]
         if rel:
             box='<aside class="rel" data-auto><h2>Continue estudando em %s</h2><div class="grid">%s</div><p><a href="/materias/%s/">Ver todos os guias de %s →</a></p></aside>'%(a['nome'],''.join(card(r) for r in rel),a['slug'],a['nome'])
