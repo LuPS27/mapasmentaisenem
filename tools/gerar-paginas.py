@@ -27,7 +27,7 @@ def card(g):
     return ('<article class="card" style="--accent:%s"><div class="eyebrow">%s</div><h3>%s</h3><p>%s</p><a href="%s">Ler guia completo</a></article>'
             %(g['area']['cor'],g['eyebrow'],g['title'],g['desc'],g['href']))
 def head(title,desc,url,extra=''):
-    return ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><link rel="stylesheet" href="/styles.css?v=6"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd934"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Mapas Mentais ENEM"><meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s/assets/hero.svg"><meta name="twitter:card" content="summary_large_image">%s</head>'
+    return ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><link rel="stylesheet" href="/styles.css?v=7"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd934"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Mapas Mentais ENEM"><meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s/assets/hero.svg"><meta name="twitter:card" content="summary_large_image">%s</head>'
             %(e(title),e(desc),url,e(title),e(desc),url,SITE,extra))
 HEADER='<header class="top"><a class="brand" href="/"><span class="logo">MM</span> MAPAS MENTAIS ENEM</a><nav class="nav"><a href="/#materias">MATÉRIAS</a><a href="/#como">COMO FUNCIONA</a><a href="/blog/">TODOS OS GUIAS</a></nav></header>'
 def footer():
@@ -60,12 +60,12 @@ home=('<section class="hero"><div><span class="pill">%d GUIAS • 6 ÁREAS • G
  '<section class="section"><div class="band"><h2>Pronto para estudar com mais clareza?</h2><p>Escolha uma área e abra o primeiro guia agora.</p><a class="btn" href="#materias">Ver matérias</a></div></section>'
  )%(len(G),SVG,areas_html,len(G),''.join(card(g) for g in dest))
 raw=open(P('public','index.html'),encoding='utf-8').read()
-hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=6').replace('styles.css?v=2','styles.css?v=4')
+hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=7').replace('styles.css?v=2','styles.css?v=4')
 hd=re.sub(r'<title>.*?</title>','<title>Mapas Mentais ENEM | Guias e mapas mentais por matéria</title>',hd)
 open(P('public','index.html'),'w',encoding='utf-8').write(page(hd,home))
 # ---- /blog/
 raw=open(P('public','blog','index.html'),encoding='utf-8').read()
-hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=6').replace('styles.css?v=2','styles.css?v=4')
+hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=7').replace('styles.css?v=2','styles.css?v=4')
 secs=''.join('<section id="%s" class="section sec"><h2><span>%s</span> %s <small>%d guias</small></h2><div class="grid">%s</div></section>'%(a['slug'],a['emoji'],a['nome'],len(por[a['slug']]),''.join(card(g) for g in sorted(por[a['slug']],key=lambda g:(g['eyebrow'],g['title'])))) for a in AREAS)
 blog='<div class="pagehead"><div class="eyebrow">BIBLIOTECA</div><h1>Todos os guias do ENEM</h1><p class="lead">%d guias organizados por área. Escolha uma matéria ou busque pelo assunto.</p>%s%s</div><p id="nada" class="nada" hidden></p>%s'%(len(G),SEARCH,chips(),secs)
 open(P('public','blog','index.html'),'w',encoding='utf-8').write(page(hd,blog).replace('</body>',JS+'</body>'))
@@ -93,6 +93,8 @@ for f in (P('public','sitemap.xml'),P('sitemap.xml')):
     open(f,'w',encoding='utf-8').write(s)
 print('ok',len(G),'guias',{a['slug']:len(por[a['slug']]) for a in AREAS})
 
+OUVIR='<div id="ouvir" data-auto class="ouvir"><div class="ouvir-in"><button type="button" class="ouvir-btn btn" aria-pressed="false">\u25B6 Ouvir este guia</button><label class="sr" for="ouvir-v">Velocidade da leitura</label><select id="ouvir-v"><option value="0.85">0,85x</option><option value="1" selected>1x</option><option value="1.25">1,25x</option><option value="1.5">1,5x</option></select><span class="ouvir-st" role="status" aria-live="polite"></span></div></div>'
+OUVIR_JS='<script data-auto src="/ouvir.js?v=1" defer></script>'
 # ---- artigos: cabecalho/rodape novos, trilha e guias relacionados
 ordem={a['slug']:sorted(por[a['slug']],key=lambda g:(g['eyebrow'],g['title'])) for a in AREAS}
 n=0
@@ -108,10 +110,13 @@ for a in AREAS:
         t=re.sub(r'<aside class="rel" data-auto>.*?</aside>','',t,flags=re.S)
         t=re.sub(r'<a class="voltar" data-auto[^>]*>.*?</a>','',t,flags=re.S)
         t=re.sub(r'<script data-auto>.*?</script>','',t,flags=re.S)
+        t=re.sub(r'<div id="ouvir" data-auto.*?</div>\s*</div>','',t,flags=re.S)
+        t=re.sub(r'<script data-auto src="/ouvir.js[^"]*"></script>','',t)
         crumb='<nav class="crumb" data-auto aria-label="Trilha de navegação"><a href="/">Início</a> / <a href="/materias/%s/">%s</a></nav>'%(a['slug'],a['nome'])
         voltar='<a class="voltar" data-auto href="/materias/%s/" aria-label="Voltar para a página anterior">&larr; Voltar</a>'%a['slug']
         t=t.replace('<main class="article">','<main class="article">'+voltar+crumb,1)
-        t=t.replace('</body>',VOLTAR+'</body>',1)
+        t=t.replace('</body>',VOLTAR+OUVIR_JS+'</body>',1)
+        t=re.sub(r'(<p class="meta">.*?</p>)',lambda m:m.group(1)+OUVIR,t,count=1,flags=re.S)
         rel=[lst[(i+k)%len(lst)] for k in (1,2,3) if len(lst)>k]
         if rel:
             box='<aside class="rel" data-auto><h2>Continue estudando em %s</h2><div class="grid">%s</div><p><a href="/materias/%s/">Ver todos os guias de %s →</a></p></aside>'%(a['nome'],''.join(card(r) for r in rel),a['slug'],a['nome'])
