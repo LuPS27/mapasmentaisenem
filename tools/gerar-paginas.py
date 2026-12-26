@@ -50,7 +50,7 @@ SVG=('<svg class="mapa" viewBox="0 0 600 520" role="img" aria-label="Mapa mental
  +paths+'<circle cx="305" cy="266" r="74" fill="#111"/><circle cx="300" cy="260" r="74" fill="#ffd934" stroke="#111" stroke-width="3"/><text x="300" y="272" text-anchor="middle" font-size="38" font-weight="900" fill="#111">ENEM</text>'
  +''.join(node(*n[:5]) for n in N)+'</svg>')
 # ---- HOME
-DEST=['cronograma-de-estudos-enem','como-interpretar-enunciados-enem','caderno-de-erros-enem','repertorio-redacao-enem','funcoes-enem','ciclo-de-estudos-enem']
+DEST=['textos-motivadores-redacao-enem', 'polimeros-enem', 'mmc-e-mdc-enem', 'como-estudar-nas-ferias-para-o-enem', 'fato-e-opiniao-enem', 'independencia-do-brasil-enem']
 dest=[next(g for g in G if g['href']=='/blog/%s/'%d+'' or g['href']=='/blog/%s/'%d) for d in DEST]
 areas_html=''.join('<a class="area" href="/materias/%s/" style="--accent:%s"><span class="ico">%s</span><h3>%s</h3><p>%s</p><span class="go"><b>%d guias</b> <i>→</i></span></a>'%(a['slug'],a['cor'],a['emoji'],a['nome'],a['txt'],len(por[a['slug']])) for a in AREAS)
 home=('<section class="hero"><div><span class="pill">%d GUIAS • 6 ÁREAS • GRÁTIS</span><h1>Estude o ENEM <span class="underline">conectando</span> ideias.</h1><p class="lead">Mapas mentais e guias objetivos para entender os conceitos, ligar um assunto ao outro e revisar sem decorar listas.</p><div class="ctas"><a class="btn" href="#materias">Escolher matéria</a><a class="btn alt" href="/blog/">Ver todos os guias</a></div></div><div class="art">%s</div></section>'
