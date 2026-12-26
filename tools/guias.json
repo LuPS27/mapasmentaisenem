@@ -766,5 +766,77 @@
   "title": "Ciclo de estudos para o ENEM",
   "desc": "Monte uma sequência flexível com conteúdo, questões, correção, revisão e redação.",
   "href": "/blog/ciclo-de-estudos-enem/"
+ },
+ {
+  "eyebrow": "MATEMÁTICA • DIVISIBILIDADE",
+  "title": "MMC e MDC no ENEM",
+  "desc": "Descubra quando buscar o primeiro reencontro ou dividir sem sobras.",
+  "href": "/blog/mmc-e-mdc-enem/"
+ },
+ {
+  "eyebrow": "MATEMÁTICA • ÁLGEBRA",
+  "title": "Equação do 2º grau no ENEM",
+  "desc": "Modele problemas, escolha o método, interprete as raízes e confira as restrições.",
+  "href": "/blog/equacao-segundo-grau-enem/"
+ },
+ {
+  "eyebrow": "LINGUAGENS • LEITURA CRÍTICA",
+  "title": "Fato e opinião no ENEM",
+  "desc": "Separe informações verificáveis de avaliações e identifique de quem é a voz no texto.",
+  "href": "/blog/fato-e-opiniao-enem/"
+ },
+ {
+  "eyebrow": "LINGUAGENS • REALISMO E NATURALISMO",
+  "title": "Realismo e Naturalismo no ENEM",
+  "desc": "Compare crítica social, ironia, psicologia, ambiente e determinismo pela leitura do texto.",
+  "href": "/blog/realismo-naturalismo-enem/"
+ },
+ {
+  "eyebrow": "QUÍMICA • MATERIAIS",
+  "title": "Polímeros no ENEM",
+  "desc": "Relacione estrutura das cadeias, tipos de plástico e reciclagem.",
+  "href": "/blog/polimeros-enem/"
+ },
+ {
+  "eyebrow": "FÍSICA • MECÂNICA",
+  "title": "Movimento circular no ENEM",
+  "desc": "Conecte período, frequência, velocidade tangencial, aceleração e força centrípeta.",
+  "href": "/blog/movimento-circular-enem/"
+ },
+ {
+  "eyebrow": "BIOLOGIA • FISIOLOGIA RESPIRATÓRIA",
+  "title": "Sistema respiratório no ENEM",
+  "desc": "Conecte caminho do ar, pressão, alvéolos, hematose, transporte de gases e saúde.",
+  "href": "/blog/sistema-respiratorio-enem/"
+ },
+ {
+  "eyebrow": "HISTÓRIA • INDEPENDÊNCIA",
+  "title": "Independência do Brasil no ENEM",
+  "desc": "Conecte 1808, Cortes de Lisboa, disputas provinciais, guerras, rupturas e permanências.",
+  "href": "/blog/independencia-do-brasil-enem/"
+ },
+ {
+  "eyebrow": "HISTÓRIA • ESCRAVIDÃO E ABOLIÇÃO",
+  "title": "Escravidão no Brasil no ENEM",
+  "desc": "Conecte trabalho, poder, resistências, abolição e desigualdades no pós-abolição.",
+  "href": "/blog/escravidao-no-brasil-enem/"
+ },
+ {
+  "eyebrow": "REDAÇÃO • LEITURA DA COLETÂNEA",
+  "title": "Como usar os textos motivadores na redação",
+  "desc": "Leia a proposta e transforme uma informação de apoio em argumento próprio.",
+  "href": "/blog/textos-motivadores-redacao-enem/"
+ },
+ {
+  "eyebrow": "REDAÇÃO • COMPETÊNCIA 2",
+  "title": "Tangenciamento do tema na redação do ENEM",
+  "desc": "Identifique o recorte completo e mantenha tese, argumentos e intervenção dentro da proposta.",
+  "href": "/blog/tangenciamento-tema-redacao-enem/"
+ },
+ {
+  "eyebrow": "PLANEJAMENTO • FÉRIAS",
+  "title": "Como estudar nas férias para o ENEM",
+  "desc": "Planeje sessões curtas, proteja os dias livres e organize a retomada.",
+  "href": "/blog/como-estudar-nas-ferias-para-o-enem/"
  }
 ]
