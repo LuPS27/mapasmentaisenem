@@ -7,11 +7,34 @@ P=lambda *a:os.path.join(R,*a)
 VOLTAR='<script data-auto>(function(){var a=document.querySelector("a.voltar");if(!a)return;a.addEventListener("click",function(e){var r=document.referrer;if(r&&r.indexOf(location.origin)===0&&history.length>1){e.preventDefault();history.back()}})})()</script>'
 G=json.load(open(P('tools','guias.json'),encoding='utf-8'))
 SITE='https://mmenem.exponha.com'
+def _descobrir():
+    """Inclui no catalogo todo guia que existe em public/blog/<slug>/ e ainda nao esta no json."""
+    tem={g['href'] for g in G}; novos=[]
+    for d in sorted(os.listdir(P('public','blog'))):
+        f=P('public','blog',d,'index.html')
+        if not os.path.isfile(f): continue
+        href='/blog/%s/'%d
+        if href in tem: continue
+        t=open(f,encoding='utf-8').read()
+        ey=re.search(r'<p class="eyebrow">([^<]*)</p>',t); h1=re.search(r'<h1>(.*?)</h1>',t,re.S); de=re.search(r'<meta name="description" content="([^"]*)"',t)
+        if not (ey and h1): print('AVISO: guia sem eyebrow/h1, ignorado:',href); continue
+        partes=[x.strip() for x in ey.group(1).split('•')][:2]
+        desc=html.unescape(de.group(1)) if de else ''
+        if len(desc)>150: desc=desc[:150].rsplit(' ',1)[0].rstrip(',;:')+'…'
+        novos.append(dict(eyebrow=' • '.join(partes),title=re.sub(r'<[^>]+>','',h1.group(1)).strip(),desc=html.escape(desc,quote=False),href=href))
+        print('Novo guia no catalogo:',href)
+    if novos:
+        G.extend(novos); json.dump(G,open(P('tools','guias.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+_descobrir()
+def _data(href):
+    f=P('public',href.strip('/'),'index.html')
+    m=re.search(r'article:published_time" content="([^"]*)"',open(f,encoding='utf-8').read()) if os.path.isfile(f) else None
+    return m.group(1) if m else ''
 AREAS=[
- dict(slug='matematica',nome='Matemática',emoji='📐',cor='var(--blue)',txt='Funções, porcentagem, geometria, probabilidade e estatística com raciocínio visual.',keys=['MATEMÁTICA']),
- dict(slug='linguagens',nome='Linguagens',emoji='📖',cor='var(--pink)',txt='Interpretação, gêneros textuais, semântica, figuras de linguagem e variação linguística.',keys=['LINGUAGENS']),
+ dict(slug='matematica',nome='Matemática',emoji='📐',cor='var(--blue)',txt='Funções, porcentagem, geometria, probabilidade e estatística com raciocínio visual.',keys=['MATEMÁTICA','GEOMETRIA','ESTATÍSTICA','ÁLGEBRA']),
+ dict(slug='linguagens',nome='Linguagens',emoji='📖',cor='var(--pink)',txt='Interpretação, gêneros textuais, semântica, figuras de linguagem e variação linguística.',keys=['LINGUAGENS','LITERATURA','ARTES','PORTUGUÊS','GRAMÁTICA','INTERPRETAÇÃO','INGLÊS','ESPANHOL']),
  dict(slug='natureza',nome='Ciências da Natureza',emoji='🧪',cor='var(--green)',txt='Biologia, Química e Física conectadas a fenômenos do dia a dia.',keys=['BIOLOGIA','QUÍMICA','FÍSICA','NATUREZA','CIÊNCIAS DA NATUREZA']),
- dict(slug='humanas',nome='Ciências Humanas',emoji='🌎',cor='var(--yellow)',txt='História, Geografia, Sociologia e Filosofia: processos, conceitos e contextos.',keys=['GEOGRAFIA','HISTÓRIA','SOCIOLOGIA','FILOSOFIA','HUMANAS','CIÊNCIAS HUMANAS']),
+ dict(slug='humanas',nome='Ciências Humanas',emoji='🌎',cor='var(--yellow)',txt='História, Geografia, Sociologia e Filosofia: processos, conceitos e contextos.',keys=['GEOGRAFIA','HISTÓRIA','SOCIOLOGIA','FILOSOFIA','HUMANAS','CIÊNCIAS HUMANAS','ATUALIDADES']),
  dict(slug='redacao',nome='Redação',emoji='✍️',cor='var(--lav)',txt='Competências, repertório, tese, proposta de intervenção e erros comuns.',keys=['REDAÇÃO']),
  dict(slug='estrategia',nome='Estratégia e Planejamento',emoji='🎯',cor='var(--orange)',txt='Cronograma, simulados, caderno de erros, tempo de prova e dicas do ENEM 2026.',keys=['ESTRATÉGIA','ESTRATÉGIA DE PROVA','PLANEJAMENTO','ENEM 2026','DÚVIDAS FREQUENTES','REVISÃO ATIVA']),
 ]
@@ -19,7 +42,7 @@ def area_de(g):
     k=g['eyebrow'].split('•')[0].strip()
     for a in AREAS:
         if k in a['keys']: return a
-    raise SystemExit('Sem area para: '+g['eyebrow'])
+    print('AVISO: sem area para',g['eyebrow'],'- indo para Estratégia e Planejamento');return AREAS[-1]
 for g in G: g['area']=area_de(g)
 por={a['slug']:[g for g in G if g['area'] is a] for a in AREAS}
 e=html.escape
@@ -50,8 +73,9 @@ SVG=('<svg class="mapa" viewBox="0 0 600 520" role="img" aria-label="Mapa mental
  +paths+'<circle cx="305" cy="266" r="74" fill="#111"/><circle cx="300" cy="260" r="74" fill="#ffd934" stroke="#111" stroke-width="3"/><text x="300" y="272" text-anchor="middle" font-size="38" font-weight="900" fill="#111">ENEM</text>'
  +''.join(node(*n[:5]) for n in N)+'</svg>')
 # ---- HOME
-DEST=['textos-motivadores-redacao-enem', 'polimeros-enem', 'mmc-e-mdc-enem', 'como-estudar-nas-ferias-para-o-enem', 'fato-e-opiniao-enem', 'independencia-do-brasil-enem']
-dest=[next(g for g in G if g['href']=='/blog/%s/'%d+'' or g['href']=='/blog/%s/'%d) for d in DEST]
+DEST=None
+_ord=sorted(range(len(G)),key=lambda i:(_data(G[i]['href']),i),reverse=True)
+dest=[G[i] for i in _ord[:6]]
 areas_html=''.join('<a class="area" href="/materias/%s/" style="--accent:%s"><span class="ico">%s</span><h3>%s</h3><p>%s</p><span class="go"><b>%d guias</b> <i>→</i></span></a>'%(a['slug'],a['cor'],a['emoji'],a['nome'],a['txt'],len(por[a['slug']])) for a in AREAS)
 home=('<section class="hero"><div><span class="pill">%d GUIAS • 6 ÁREAS • GRÁTIS</span><h1>Estude o ENEM <span class="underline">conectando</span> ideias.</h1><p class="lead">Mapas mentais e guias objetivos para entender os conceitos, ligar um assunto ao outro e revisar sem decorar listas.</p><div class="ctas"><a class="btn" href="#materias">Escolher matéria</a><a class="btn alt" href="/blog/">Ver todos os guias</a></div></div><div class="art">%s</div></section>'
  '<section id="materias" class="section"><h2>Escolha sua matéria</h2><p class="sub">Cada área reúne os guias organizados por tema.</p>'+SEARCH+'<div class="areas">%s</div></section>'
@@ -88,7 +112,7 @@ for a in AREAS:
 # ---- sitemaps
 for f in (P('public','sitemap.xml'),P('sitemap.xml')):
     s=open(f,encoding='utf-8').read()
-    for u in urls:
+    for u in urls+[SITE+g['href'] for g in G]:
         if u not in s: s=s.replace('</urlset>','<url><loc>%s</loc></url>\n</urlset>'%u)
     open(f,'w',encoding='utf-8').write(s)
 print('ok',len(G),'guias',{a['slug']:len(por[a['slug']]) for a in AREAS})
@@ -111,7 +135,7 @@ for a in AREAS:
         t=re.sub(r'<a class="voltar" data-auto[^>]*>.*?</a>','',t,flags=re.S)
         t=re.sub(r'<script data-auto>.*?</script>','',t,flags=re.S)
         t=re.sub(r'<div id="ouvir" data-auto.*?</div>\s*</div>','',t,flags=re.S)
-        t=re.sub(r'<script data-auto src="/ouvir.js[^"]*"></script>','',t)
+        t=re.sub(r'<script data-auto src="/ouvir.js[^>]*></script>','',t)
         crumb='<nav class="crumb" data-auto aria-label="Trilha de navegação"><a href="/">Início</a> / <a href="/materias/%s/">%s</a></nav>'%(a['slug'],a['nome'])
         voltar='<a class="voltar" data-auto href="/materias/%s/" aria-label="Voltar para a página anterior">&larr; Voltar</a>'%a['slug']
         t=t.replace('<main class="article">','<main class="article">'+voltar+crumb,1)
