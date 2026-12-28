@@ -36,7 +36,7 @@ AREAS=[
  dict(slug='natureza',nome='Ciências da Natureza',emoji='🧪',cor='var(--green)',txt='Biologia, Química e Física conectadas a fenômenos do dia a dia.',keys=['BIOLOGIA','QUÍMICA','FÍSICA','NATUREZA','CIÊNCIAS DA NATUREZA']),
  dict(slug='humanas',nome='Ciências Humanas',emoji='🌎',cor='var(--yellow)',txt='História, Geografia, Sociologia e Filosofia: processos, conceitos e contextos.',keys=['GEOGRAFIA','HISTÓRIA','SOCIOLOGIA','FILOSOFIA','HUMANAS','CIÊNCIAS HUMANAS','ATUALIDADES']),
  dict(slug='redacao',nome='Redação',emoji='✍️',cor='var(--lav)',txt='Competências, repertório, tese, proposta de intervenção e erros comuns.',keys=['REDAÇÃO']),
- dict(slug='estrategia',nome='Estratégia e Planejamento',emoji='🎯',cor='var(--orange)',txt='Cronograma, simulados, caderno de erros, tempo de prova e dicas do ENEM 2026.',keys=['ESTRATÉGIA','ESTRATÉGIA DE PROVA','PLANEJAMENTO','ENEM 2026','DÚVIDAS FREQUENTES','REVISÃO ATIVA']),
+ dict(slug='estrategia',nome='Estratégia e Planejamento',emoji='🎯',cor='var(--orange)',txt='Cronograma, simulados, caderno de erros, tempo de prova e dicas do ENEM 2026.',keys=['SISU','ESTRATÉGIA','ESTRATÉGIA DE PROVA','PLANEJAMENTO','ENEM 2026','DÚVIDAS FREQUENTES','REVISÃO ATIVA']),
 ]
 def area_de(g):
     k=g['eyebrow'].split('•')[0].strip()
