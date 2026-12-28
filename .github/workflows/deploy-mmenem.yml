@@ -2,13 +2,14 @@
 # Usa uma conta FTP exclusiva, limitada à pasta do subdomínio, por FTPS (FTP com TLS).
 # Credenciais em Settings > Secrets and variables > Actions: FTP_SERVER, FTP_USER, FTP_PASSWORD.
 # Antes de enviar, baixa o que está no ar e guarda como backup (artefato, 14 dias).
+# Antes do envio roda tools/gerar-paginas.py: guias novos entram sozinhos na home, /blog/, matérias e sitemap.
 # Não apaga nada no servidor (sem --delete). Permissões: arquivos 644 e pastas 755.
 name: Publicar mmenem
 
 on:
   push:
     branches: [main]
-    paths: ['public/**', '.github/workflows/deploy-mmenem.yml']
+    paths: ['public/**', 'tools/**', '.github/workflows/deploy-mmenem.yml']
   workflow_dispatch:
 
 concurrency:
@@ -16,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   deploy:
@@ -29,6 +30,9 @@ jobs:
       SITE: https://mmenem.exponha.com
     steps:
       - uses: actions/checkout@v4
+
+      - name: Atualizar listas (home, blog, matérias, sitemap)
+        run: python3 tools/gerar-paginas.py
 
       - name: Conferir credenciais
         run: |
@@ -94,3 +98,13 @@ jobs:
           echo "HTTP -> $http"
           case "$http" in 301*https://*) ;; *) fail=1;; esac
           if [ "$fail" = "1" ]; then echo "::error::Alguma verificação falhou"; exit 1; fi
+
+      - name: Guardar as listas atualizadas no repositório
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public sitemap.xml tools/guias.json
+          if git diff --cached --quiet; then echo "Nada para guardar."; exit 0; fi
+          git commit -m "Atualiza listas do site automaticamente [skip ci]"
+          git push origin HEAD:main
