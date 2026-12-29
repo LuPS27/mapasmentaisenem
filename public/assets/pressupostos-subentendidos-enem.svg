@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Pressuposto e subentendido no ENEM</title>
+<desc id="desc">Ilustração didática comparando pistas linguísticas que acionam pressupostos e contexto comunicativo que permite reconhecer subentendidos.</desc>
+<rect width="1600" height="900" rx="44" fill="#f7efd9"/>
+<circle cx="1450" cy="120" r="230" fill="#ffd934"/><circle cx="130" cy="800" r="190" fill="#ff7096" opacity=".22"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#171717">
+<text x="100" y="130" font-size="34" font-weight="700" letter-spacing="5">LINGUAGENS • LEITURA</text>
+<text x="100" y="230" font-size="76" font-weight="900">O que o texto</text>
+<text x="100" y="320" font-size="76" font-weight="900">não diz diretamente</text>
+<rect x="100" y="410" width="650" height="290" rx="34" fill="#fff" stroke="#171717" stroke-width="5"/>
+<rect x="850" y="410" width="650" height="290" rx="34" fill="#fff" stroke="#171717" stroke-width="5"/>
+<rect x="130" y="440" width="590" height="82" rx="18" fill="#75b7ff"/>
+<rect x="880" y="440" width="590" height="82" rx="18" fill="#ffb5c5"/>
+<text x="425" y="495" font-size="42" font-weight="900" text-anchor="middle">PRESSUPOSTO</text>
+<text x="1175" y="495" font-size="42" font-weight="900" text-anchor="middle">SUBENTENDIDO</text>
+<text x="150" y="585" font-size="32" font-weight="700">Pista na frase</text>
+<text x="150" y="635" font-size="25">“voltou a” → já fazia antes</text>
+<text x="900" y="585" font-size="32" font-weight="700">Pista no contexto</text>
+<text x="900" y="635" font-size="25">“Está frio aqui...” → pedido indireto</text>
+<path d="M800 420 V690" stroke="#171717" stroke-width="5" stroke-dasharray="12 14"/>
+<text x="800" y="790" font-size="30" font-weight="700" text-anchor="middle">Interprete as pistas. Não invente intenções.</text>
+</g></svg>
