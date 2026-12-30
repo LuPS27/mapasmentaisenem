@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#fff8e8"/>
+<circle cx="1300" cy="180" r="105" fill="#ffd934"/>
+<path d="M0 700 Q300 630 600 700 T1200 690 T1600 700 V900 H0Z" fill="#d9eddf"/>
+<g stroke="#172b3a" stroke-width="8" stroke-linejoin="round">
+<path d="M120 700V470h180v230Z" fill="#9cc8df"/><path d="M330 700V350h220v350Z" fill="#f3b6a4"/><path d="M580 700V430h170v270Z" fill="#a9c9b8"/><path d="M790 700V290h250v410Z" fill="#c8bde8"/><path d="M1080 700V440h190v260Z" fill="#f2cf80"/><path d="M1310 700V520h160v180Z" fill="#9cc8df"/>
+<path d="M160 520h30m60 0h30M380 420h40m70 0h30M840 370h40m70 0h30M1120 500h35" fill="none"/>
+</g>
+<g fill="none" stroke="#e56a3b" stroke-width="14" stroke-linecap="round"><path d="M230 420c-40-55 45-70 0-130M455 300c-40-55 45-70 0-130M900 240c-40-55 45-70 0-130M1160 390c-40-55 45-70 0-130"/></g>
+<g fill="#4c9b67" stroke="#172b3a" stroke-width="7"><path d="M60 700v-140m0 35c-75-20-70-95 0-100 70 5 75 80 0 100M1510 700V530m0 45c-70-20-65-90 0-95 65 5 70 75 0 95"/></g>
+<text x="95" y="125" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#172b3a">GEOGRAFIA • ENEM</text>
+<text x="95" y="230" font-family="Arial,sans-serif" font-size="74" font-weight="800" fill="#172b3a">ILHAS DE CALOR</text>
+<text x="95" y="315" font-family="Arial,sans-serif" font-size="43" font-weight="600" fill="#36566a">Por que alguns bairros ficam mais quentes?</text>
+<rect x="95" y="755" width="590" height="72" rx="22" fill="#172b3a"/>
+<text x="125" y="804" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#fff8e8">CAUSAS • IMPACTOS • SOLUÇÕES</text>
+</svg>
