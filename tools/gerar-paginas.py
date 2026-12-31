@@ -147,3 +147,21 @@ for a in AREAS:
             t=t.replace('</main>',box+'</main>',1)
         if t!=o: open(f,'w',encoding='utf-8').write(t);n+=1
 print('artigos atualizados',n)
+
+# ---- cartoes do app de revisao (perguntas frequentes de cada guia)
+def _cartoes():
+    out=[]
+    for g in G:
+        f=P('public',g['href'].strip('/'),'index.html')
+        if not os.path.isfile(f): continue
+        t=open(f,encoding='utf-8').read()
+        m=re.search(r'<h2>Perguntas frequentes</h2>(.*?)(?=<h2>|</main>)',t,re.S)
+        if not m: continue
+        slug=g['href'].strip('/').split('/')[-1]
+        for i,(q,a) in enumerate(re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>',m.group(1),re.S)):
+            cl=lambda x:html.unescape(re.sub(r'<[^>]+>','',x)).strip()
+            out.append(dict(id='%s-%d'%(slug,i+1),a=g['area']['slug'],s=g['eyebrow'].split('\u2022')[0].strip().capitalize(),g=g['title'],q=cl(q),r=cl(a),h=g['href']))
+    os.makedirs(P('public','app'),exist_ok=True)
+    json.dump(out,open(P('public','app','cartoes.json'),'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+    return len(out)
+print('cartoes do app:',_cartoes())
