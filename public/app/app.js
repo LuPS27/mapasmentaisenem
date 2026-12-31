@@ -41,6 +41,27 @@
     });
   }
 
+  function b64(t) { var b = atob(t), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  // Baixa o pacote exclusivo (criptografado) e abre com o código. Guarda o resultado no aparelho.
+  function abrirExtra(code) {
+    return fetch('/app/extra.enc').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (p) {
+      return crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']).then(function (k) {
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(p.s), iterations: 600000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      }).then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.i) }, key, b64(p.d)); });
+    }).then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+  }
+  function juntarExtra() {
+    if (!S.unlocked || !S.extra) return;
+    var tem = {}; cards.forEach(function (c) { tem[c.id] = 1; });
+    var cont = {}; cards.forEach(function (c) { cont[c.a] = (cont[c.a] || 0) + 1; });
+    S.extra.forEach(function (c) { if (!tem[c.id]) { cards.push(c); byId[c.id] = c; ordemArea[c.id] = cont[c.a] = (cont[c.a] || 0) + 1; } });
+  }
+  // Libera com um código válido: guarda o código, abre o pacote exclusivo e recarrega a lista.
+  function liberar(code) {
+    S.unlocked = true; S.code = code; save();
+    return abrirExtra(code).then(function (x) { S.extra = x; save(); juntarExtra(); return true; }).catch(function () { return false; });
+  }
+
   /* ---------- liberação (grátis x completo) ---------- */
   var ordemArea = {};
   function liberado(c) { return S.unlocked || ordemArea[c.id] < FREE; }
@@ -78,7 +99,7 @@
   function home() {
     sess = null;
     var h = hoje(), f = fila(), vistos = Object.keys(S.cards).length, dom = Object.keys(S.cards).filter(function (id) { return S.cards[id].i >= 21; }).length;
-    var total = cards.length, livres = disponiveis().length, st = streak();
+    var total = cards.length + (S.unlocked ? 0 : (CFG.PREMIUM_COUNT || 0)), livres = disponiveis().length, st = streak();
     var html = '<section class="ap-hero"><div><p class="eyebrow">REVISÃO ESPAÇADA</p><h1>Revise o ENEM em <span class="underline">10 minutos</span> por dia.</h1>' +
       '<p class="lead">Responda de cabeça, vire o cartão e diga se acertou. O app mostra de novo na hora certa o que você errou.</p></div>' +
       '<div class="ap-tiles"><div class="tile"><b>' + f.todos.length + '</b><span>para hoje</span></div><div class="tile"><b>' + st + '</b><span>' + (st === 1 ? 'dia seguido' : 'dias seguidos') + '</span></div><div class="tile"><b>' + dom + '</b><span>dominados</span></div></div></section>';
@@ -92,7 +113,7 @@
     });
     html += '</div>';
     if (!S.unlocked) {
-      html += '<div class="ap-lock"><h2>Versão gratuita: ' + livres + ' de ' + total + ' cartões</h2><p>Desbloqueie todos os cartões, de todas as áreas, e receba os novos guias que entrarem no app.</p><div class="ap-lock-btns">' +
+      html += '<div class="ap-lock"><h2>Versão gratuita: ' + livres + ' de ' + total + ' cartões</h2><p>Desbloqueie todos os cartões do app e mais ' + (CFG.PREMIUM_COUNT || 0) + ' cartões <b>exclusivos</b> (fórmulas, repertório de redação e estratégias de prova) que não estão em nenhum guia do site.</p><div class="ap-lock-btns">' +
         (CFG.CHECKOUT_URL ? '<a class="btn" href="' + esc(CFG.CHECKOUT_URL) + '" target="_blank" rel="noopener">Desbloquear tudo</a>' : '') + '<button class="btn alt" data-act="codigo">Tenho um código</button></div></div>';
     }
     html += '<p class="ap-foot">Seu progresso fica salvo neste aparelho. Use <b>Ajustes</b> para fazer backup.</p>';
@@ -179,17 +200,17 @@
     else if (a === 'validar') {
       var v = ($('#cod').value || '').trim().toUpperCase();
       sha(v).then(function (h) {
-        if (v && (CFG.CODE_HASHES || []).indexOf(h) >= 0) { S.unlocked = true; save(); fechar(); home(); aviso('Pronto! Todos os cartões foram liberados.'); }
+        if (v && (CFG.CODE_HASHES || []).indexOf(h) >= 0) { $('#cod-m').textContent = 'Liberando…'; liberar(v).then(function (ok) { fechar(); home(); aviso(ok ? 'Pronto! Todos os cartões foram liberados, inclusive os exclusivos.' : 'Código aceito, mas não deu para baixar os cartões exclusivos agora. Conecte-se à internet e tente de novo.'); }); }
         else $('#cod-m').textContent = 'Código não reconhecido. Confira e tente de novo.';
       });
     }
     else if (a === 'salvar-cfg') { S.cfg.novos = parseInt($('#cfg-n').value, 10) || 15; save(); fechar(); if (!sess) home(); }
     else if (a === 'copiar') { var t = $('#bk'); t.select(); try { navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); } b.textContent = 'Copiado!'; }
     else if (a === 'restaurar') {
-      try { var o = JSON.parse($('#bk').value); if (!o || typeof o.cards !== 'object') throw 0; S = o; save(); load(); fechar(); home(); aviso('Backup restaurado.'); }
+      try { var o = JSON.parse($('#bk').value); if (!o || typeof o.cards !== 'object') throw 0; o.unlocked = S.unlocked; o.extra = S.extra; o.code = S.code; S = o; save(); load(); fechar(); home(); aviso('Backup restaurado.'); }
       catch (e) { aviso('Esse texto não parece um backup válido.'); }
     }
-    else if (a === 'zerar') { if (confirm('Apagar todo o progresso deste aparelho? Isso não pode ser desfeito.')) { var u = S.unlocked; S = { unlocked: u }; save(); load(); fechar(); home(); } }
+    else if (a === 'zerar') { if (confirm('Apagar todo o progresso deste aparelho? Isso não pode ser desfeito.')) { var u = S.unlocked, e = S.extra, k = S.code; S = { unlocked: u, extra: e, code: k }; save(); load(); fechar(); home(); } }
     else if (a === 'instalar' && deferredInstall) { deferredInstall.prompt(); deferredInstall = null; fechar(); }
   });
   $('#btn-cfg').addEventListener('click', ajustes);
@@ -208,12 +229,14 @@
   fetch('/app/cartoes.json').then(function (r) { return r.json(); }).then(function (d) {
     cards = d; var cont = {};
     cards.forEach(function (c) { byId[c.id] = c; cont[c.a] = (cont[c.a] || 0); ordemArea[c.id] = cont[c.a]++; });
+    juntarExtra();
     home();
+    if (S.unlocked && !S.extra && S.code) liberar(S.code).then(function (ok) { if (ok && !sess) home(); });
     var q = new URLSearchParams(location.search).get('codigo');
     if (q && !S.unlocked) {
       var v = q.trim().toUpperCase();
       sha(v).then(function (h) {
-        if ((CFG.CODE_HASHES || []).indexOf(h) >= 0) { S.unlocked = true; save(); history.replaceState(null, '', '/app/'); home(); aviso('Pronto! Todos os cartões foram liberados.'); }
+        if ((CFG.CODE_HASHES || []).indexOf(h) >= 0) { history.replaceState(null, '', '/app/'); liberar(v).then(function (ok) { home(); aviso(ok ? 'Pronto! Todos os cartões foram liberados, inclusive os exclusivos.' : 'Link aceito, mas não deu para baixar os cartões exclusivos agora. Conecte-se à internet e abra o link de novo.'); }); }
         else { history.replaceState(null, '', '/app/'); aviso('Esse link de acesso não é válido. Use o código recebido na compra em Ajustes.'); }
       });
     }
