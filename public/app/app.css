@@ -85,3 +85,4 @@ kbd{font:inherit;font-size:.8em;font-weight:800;border:1.5px solid currentColor;
   .fc{box-shadow:5px 6px 0 var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){.fc{animation:none}}
+.fc.virado{animation:none}.appbody .nav-btn{font-size:inherit}

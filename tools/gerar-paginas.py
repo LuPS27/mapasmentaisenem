@@ -51,9 +51,9 @@ def card(g):
             %(g['area']['cor'],g['eyebrow'],g['title'],g['desc'],g['href']))
 def head(title,desc,url,extra='',img=None):
     img=img or SITE+'/assets/hero.svg'
-    return ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><link rel="stylesheet" href="/styles.css?v=8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd934"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Mapas Mentais ENEM"><meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">%s</head>'
+    return ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><link rel="stylesheet" href="/styles.css?v=9"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd934"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Mapas Mentais ENEM"><meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">%s</head>'
             %(e(title),e(desc),url,e(title),e(desc),url,img,extra))
-HEADER='<header class="top"><a class="brand" href="/"><span class="logo">MM</span> MAPAS MENTAIS ENEM</a><nav class="nav"><a href="/#materias">MATÉRIAS</a><a href="/#como">COMO FUNCIONA</a><a href="/blog/">TODOS OS GUIAS</a></nav></header>'
+HEADER='<header class="top"><a class="brand" href="/"><span class="logo">MM</span> MAPAS MENTAIS ENEM</a><nav class="nav"><a href="/#materias">MATÉRIAS</a><a href="/#como">COMO FUNCIONA</a><a href="/blog/">GUIAS</a><a class="nav-app" href="/app/">APP</a></nav></header>'
 def footer():
     links=' • '.join('<a href="/materias/%s/">%s</a>'%(a['slug'],a['nome']) for a in AREAS)
     return '<footer><div class="wrap"><strong>Mapas Mentais ENEM</strong> • Conteúdo educativo para estudantes<br>%s • <a href="/blog/">Todos os guias</a></div></footer>'%links
@@ -81,16 +81,17 @@ areas_html=''.join('<a class="area" href="/materias/%s/" style="--accent:%s"><im
 home=('<section class="hero"><div><span class="pill">%d GUIAS • 6 ÁREAS • GRÁTIS</span><h1>Estude o ENEM <span class="underline">conectando</span> ideias.</h1><p class="lead">Mapas mentais e guias objetivos para entender os conceitos, ligar um assunto ao outro e revisar sem decorar listas.</p><div class="ctas"><a class="btn" href="#materias">Escolher matéria</a><a class="btn alt" href="/blog/">Ver todos os guias</a></div></div><div class="art">%s</div></section>'
  '<section id="materias" class="section"><h2>Escolha sua matéria</h2><p class="sub">Cada área reúne os guias organizados por tema.</p>'+SEARCH+'<div class="areas">%s</div></section>'
  '<section id="como" class="section"><h2>Como funciona</h2><ol class="steps"><li><b>1</b><h3>Escolha o tema</h3><p>Comece pela matéria em que você sente mais dificuldade.</p></li><li><b>2</b><h3>Monte o mapa</h3><p>Ligue conceitos, causas e exemplos em vez de copiar resumos.</p></li><li><b>3</b><h3>Revise ativamente</h3><p>Explique sem olhar, corrija e registre seus erros.</p></li></ol></section>'
+ '<section class="section"><div class="promo"><div><p class="eyebrow">NOVO • APP</p><h2>Revisão ENEM: flashcards no seu celular</h2><p>324 cartões criados a partir dos guias, com revisão espaçada: o app mostra de novo o que você errou, na hora certa. Funciona offline e dá para instalar na tela inicial.</p><a class="btn" href="/app/">Abrir o app grátis</a></div><div class="promo-i"><img src="/assets/capas/estrategia.svg" alt="" width="1200" height="630" loading="lazy"></div></div></section>'
  '<section class="section"><div class="rowh"><h2>Guias para começar</h2><a class="more" href="/blog/">Ver todos os %d →</a></div><div class="grid">%s</div></section>'
  '<section class="section"><div class="band"><h2>Pronto para estudar com mais clareza?</h2><p>Escolha uma área e abra o primeiro guia agora.</p><a class="btn" href="#materias">Ver matérias</a></div></section>'
  )%(len(G),SVG,areas_html,len(G),''.join(card(g) for g in dest))
 raw=open(P('public','index.html'),encoding='utf-8').read()
-hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=8').replace('styles.css?v=2','styles.css?v=4')
+hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=9').replace('styles.css?v=2','styles.css?v=4')
 hd=re.sub(r'<title>.*?</title>','<title>Mapas Mentais ENEM | Guias e mapas mentais por matéria</title>',hd)
 open(P('public','index.html'),'w',encoding='utf-8').write(page(hd,home))
 # ---- /blog/
 raw=open(P('public','blog','index.html'),encoding='utf-8').read()
-hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=8').replace('styles.css?v=2','styles.css?v=4')
+hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=9').replace('styles.css?v=2','styles.css?v=4')
 secs=''.join('<section id="%s" class="section sec"><h2><span>%s</span> %s <small>%d guias</small></h2><div class="grid">%s</div></section>'%(a['slug'],a['emoji'],a['nome'],len(por[a['slug']]),''.join(card(g) for g in sorted(por[a['slug']],key=lambda g:(g['eyebrow'],g['title'])))) for a in AREAS)
 blog='<div class="pagehead"><div class="eyebrow">BIBLIOTECA</div><h1>Todos os guias do ENEM</h1><p class="lead">%d guias organizados por área. Escolha uma matéria ou busque pelo assunto.</p>%s%s</div><p id="nada" class="nada" hidden></p>%s'%(len(G),SEARCH,chips(),secs)
 open(P('public','blog','index.html'),'w',encoding='utf-8').write(page(hd,blog).replace('</body>',JS+'</body>'))
@@ -113,7 +114,7 @@ for a in AREAS:
 # ---- sitemaps
 for f in (P('public','sitemap.xml'),P('sitemap.xml')):
     s=open(f,encoding='utf-8').read()
-    for u in urls+[SITE+g['href'] for g in G]:
+    for u in urls+[SITE+'/app/']+[SITE+g['href'] for g in G]:
         if u not in s: s=s.replace('</urlset>','<url><loc>%s</loc></url>\n</urlset>'%u)
     open(f,'w',encoding='utf-8').write(s)
 print('ok',len(G),'guias',{a['slug']:len(por[a['slug']]) for a in AREAS})
