@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f5f2e8"/><stop offset="1" stop-color="#e5f0e8"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#54b8a7"/><stop offset="1" stop-color="#176b75"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<circle cx="1320" cy="150" r="95" fill="#f4c95d" opacity=".75"/>
+<path d="M0 530 Q260 480 500 540 T1000 520 T1600 535 V900 H0Z" fill="#c7dfd2"/>
+<path d="M0 620 Q250 560 500 625 T1000 610 T1600 620 V900 H0Z" fill="url(#water)"/>
+<g fill="#fff" opacity=".8"><path d="M80 680q60-25 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0v18H80Z"/><path d="M220 760q55-20 110 0t110 0t110 0t110 0t110 0t110 0t110 0t110 0t110 0v14H220Z"/></g>
+<g><path d="M1050 620v-250h115v250" fill="#557c79"/><path d="M1185 620V300h130v320" fill="#6b9184"/><path d="M1340 620V390h95v230" fill="#557c79"/><g fill="#dcebe2"><rect x="1075" y="400" width="22" height="25"/><rect x="1120" y="400" width="22" height="25"/><rect x="1075" y="455" width="22" height="25"/><rect x="1120" y="455" width="22" height="25"/><rect x="1210" y="345" width="26" height="27"/><rect x="1260" y="345" width="26" height="27"/><rect x="1210" y="405" width="26" height="27"/><rect x="1260" y="405" width="26" height="27"/></g></g>
+<g fill="#287c59"><circle cx="930" cy="530" r="60"/><circle cx="875" cy="560" r="48"/><circle cx="980" cy="560" r="50"/></g><path d="M930 560v90" stroke="#765b42" stroke-width="18"/>
+<g fill="#287c59"><circle cx="1450" cy="550" r="60"/><circle cx="1400" cy="580" r="42"/><circle cx="1500" cy="580" r="42"/></g><path d="M1450 570v80" stroke="#765b42" stroke-width="16"/>
+<text x="105" y="160" fill="#173c3b" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="6">CIÊNCIAS DA NATUREZA • BIOLOGIA</text>
+<text x="100" y="285" fill="#173c3b" font-family="Arial,sans-serif" font-size="82" font-weight="800">EUTROFIZAÇÃO</text>
+<text x="105" y="365" fill="#285b55" font-family="Arial,sans-serif" font-size="42" font-weight="600">Quando nutrientes em excesso desequilibram a água</text>
+<rect x="105" y="415" width="610" height="8" rx="4" fill="#e4ae39"/>
+<text x="105" y="485" fill="#285b55" font-family="Arial,sans-serif" font-size="27">Nutrientes • algas • oxigênio dissolvido • ecossistemas</text>
+</svg>
