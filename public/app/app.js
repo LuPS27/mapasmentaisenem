@@ -209,6 +209,14 @@
     cards = d; var cont = {};
     cards.forEach(function (c) { byId[c.id] = c; cont[c.a] = (cont[c.a] || 0); ordemArea[c.id] = cont[c.a]++; });
     home();
+    var q = new URLSearchParams(location.search).get('codigo');
+    if (q && !S.unlocked) {
+      var v = q.trim().toUpperCase();
+      sha(v).then(function (h) {
+        if ((CFG.CODE_HASHES || []).indexOf(h) >= 0) { S.unlocked = true; save(); history.replaceState(null, '', '/app/'); home(); aviso('Pronto! Todos os cartões foram liberados.'); }
+        else { history.replaceState(null, '', '/app/'); aviso('Esse link de acesso não é válido. Use o código recebido na compra em Ajustes.'); }
+      });
+    }
   }).catch(function () { root.innerHTML = '<p class="nada">Não foi possível carregar os cartões. Conecte-se à internet uma vez para baixar.</p>'; });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }).catch(function () {});
 })();
