@@ -34,21 +34,13 @@
     if (d < 60) return Math.round(d / 7) + ' sem';
     return Math.round(d / 30) + ' meses';
   }
-  function sha(t) {
-    var b = new TextEncoder().encode(t);
-    return crypto.subtle.digest('SHA-256', b).then(function (h) {
-      return Array.prototype.map.call(new Uint8Array(h), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
-    });
-  }
 
-  function b64(t) { var b = atob(t), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
-  // Baixa o pacote exclusivo (criptografado) e abre com o código. Guarda o resultado no aparelho.
-  function abrirExtra(code) {
-    return fetch('/app/extra.enc').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (p) {
-      return crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']).then(function (k) {
-        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(p.s), iterations: 600000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-      }).then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.i) }, key, b64(p.d)); });
-    }).then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+  // Pergunta ao servidor se o código vale. Cada código funciona em até 2 aparelhos; o servidor entrega o pacote exclusivo.
+  function pedir(code) {
+    if (!S.dev) { S.dev = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)); save(); }
+    return fetch(CFG.FUNC_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code, device: S.dev }) })
+      .then(function (r) { return r.json().catch(function () { return { erro: 'servidor' }; }); })
+      .catch(function () { return { erro: 'rede' }; });
   }
   function juntarExtra() {
     if (!S.unlocked || !S.extra) return;
@@ -56,10 +48,21 @@
     var cont = {}; cards.forEach(function (c) { cont[c.a] = (cont[c.a] || 0) + 1; });
     S.extra.forEach(function (c) { if (!tem[c.id]) { cards.push(c); byId[c.id] = c; ordemArea[c.id] = cont[c.a] = (cont[c.a] || 0) + 1; } });
   }
-  // Libera com um código válido: guarda o código, abre o pacote exclusivo e recarrega a lista.
+  var MSG = { codigo: 'Código não reconhecido. Confira e tente de novo.', limite: 'Esse código já está ativo em 2 aparelhos. Fale com o suporte para liberar outro.', rede: 'Sem conexão com a internet. Conecte-se e tente de novo.', servidor: 'Não deu para validar agora. Tente de novo em instantes.' };
+  // Libera com um código válido. Devolve '' se deu certo, ou a mensagem de erro.
   function liberar(code) {
-    S.unlocked = true; S.code = code; save();
-    return abrirExtra(code).then(function (x) { S.extra = x; save(); juntarExtra(); return true; }).catch(function () { return false; });
+    return pedir(code).then(function (r) {
+      if (r && r.ok) { S.unlocked = true; S.code = code; S.extra = r.cards; save(); juntarExtra(); return ''; }
+      return MSG[r && r.erro] || MSG.servidor;
+    });
+  }
+  // Ao abrir: atualiza o pacote (novos cartões) e bloqueia se o código foi cancelado.
+  function atualizarPacote() {
+    if (!S.unlocked || !S.code) return;
+    pedir(S.code).then(function (r) {
+      if (r && r.ok) { var n = (S.extra || []).length; S.extra = r.cards; save(); if (r.cards.length !== n) { juntarExtra(); if (!sess) home(); } }
+      else if (r && r.erro === 'codigo') { S.unlocked = false; S.extra = null; S.code = null; save(); location.reload(); }
+    });
   }
 
   /* ---------- liberação (grátis x completo) ---------- */
@@ -199,10 +202,8 @@
     else if (a === 'codigo') codigo();
     else if (a === 'validar') {
       var v = ($('#cod').value || '').trim().toUpperCase();
-      sha(v).then(function (h) {
-        if (v && (CFG.CODE_HASHES || []).indexOf(h) >= 0) { $('#cod-m').textContent = 'Liberando…'; liberar(v).then(function (ok) { fechar(); home(); aviso(ok ? 'Pronto! Todos os cartões foram liberados, inclusive os exclusivos.' : 'Código aceito, mas não deu para baixar os cartões exclusivos agora. Conecte-se à internet e tente de novo.'); }); }
-        else $('#cod-m').textContent = 'Código não reconhecido. Confira e tente de novo.';
-      });
+      if (!v) return; $('#cod-m').textContent = 'Verificando…';
+      liberar(v).then(function (erro) { if (erro) { $('#cod-m').textContent = erro; return; } fechar(); home(); aviso('Pronto! Todos os cartões foram liberados, inclusive os exclusivos.'); });
     }
     else if (a === 'salvar-cfg') { S.cfg.novos = parseInt($('#cfg-n').value, 10) || 15; save(); fechar(); if (!sess) home(); }
     else if (a === 'copiar') { var t = $('#bk'); t.select(); try { navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); } b.textContent = 'Copiado!'; }
@@ -231,15 +232,11 @@
     cards.forEach(function (c) { byId[c.id] = c; cont[c.a] = (cont[c.a] || 0); ordemArea[c.id] = cont[c.a]++; });
     juntarExtra();
     home();
-    if (S.unlocked && !S.extra && S.code) liberar(S.code).then(function (ok) { if (ok && !sess) home(); });
     var q = new URLSearchParams(location.search).get('codigo');
-    if (q && !S.unlocked) {
-      var v = q.trim().toUpperCase();
-      sha(v).then(function (h) {
-        if ((CFG.CODE_HASHES || []).indexOf(h) >= 0) { history.replaceState(null, '', '/app/'); liberar(v).then(function (ok) { home(); aviso(ok ? 'Pronto! Todos os cartões foram liberados, inclusive os exclusivos.' : 'Link aceito, mas não deu para baixar os cartões exclusivos agora. Conecte-se à internet e abra o link de novo.'); }); }
-        else { history.replaceState(null, '', '/app/'); aviso('Esse link de acesso não é válido. Use o código recebido na compra em Ajustes.'); }
-      });
-    }
+    if (q) {
+      history.replaceState(null, '', '/app/');
+      if (!S.unlocked) liberar(q.trim().toUpperCase()).then(function (erro) { home(); aviso(erro || 'Pronto! Todos os cartões foram liberados, inclusive os exclusivos.'); });
+    } else atualizarPacote();
   }).catch(function () { root.innerHTML = '<p class="nada">Não foi possível carregar os cartões. Conecte-se à internet uma vez para baixar.</p>'; });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }).catch(function () {});
 })();
