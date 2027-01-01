@@ -51,12 +51,12 @@ def card(g):
             %(g['area']['cor'],g['eyebrow'],g['title'],g['desc'],g['href']))
 def head(title,desc,url,extra='',img=None):
     img=img or SITE+'/assets/hero.svg'
-    return ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><link rel="stylesheet" href="/styles.css?v=10"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd934"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Mapas Mentais ENEM"><meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">%s</head>'
+    return ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><link rel="stylesheet" href="/styles.css?v=11"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd934"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Mapas Mentais ENEM"><meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">%s</head>'
             %(e(title),e(desc),url,e(title),e(desc),url,img,extra))
 HEADER='<header class="top"><a class="brand" href="/"><span class="logo">MM</span> MAPAS MENTAIS ENEM</a><nav class="nav"><a href="/#materias">MATÉRIAS</a><a href="/#como">COMO FUNCIONA</a><a href="/blog/">GUIAS</a><a class="nav-app" href="/app/">APP</a></nav></header>'
 def footer():
     links=' • '.join('<a href="/materias/%s/">%s</a>'%(a['slug'],a['nome']) for a in AREAS)
-    return '<footer><div class="wrap"><strong>Mapas Mentais ENEM</strong> • Conteúdo educativo para estudantes<br>%s • <a href="/blog/">Todos os guias</a> • <a href="/mapas-mentais-enem/">Coleção completa</a> • <a href="/app/">App de revisão</a></div></footer>'%links
+    return '<footer><div class="wrap"><strong>Mapas Mentais ENEM</strong> • Conteúdo educativo para estudantes<br>%s • <a href="/blog/">Todos os guias</a> • <a href="/mapas-mentais-enem/">Coleção completa</a> • <a href="/app/">App de revisão</a> • <a href="/privacidade/">Privacidade</a></div></footer><script data-auto src="/cookies.js?v=1" defer></script>'%links
 def page(h,body):
     return h+'<body><div class="wrap">'+HEADER+'<main>'+body+'</main></div>'+footer()+'</body></html>'
 SEARCH='<form class="search" role="search" action="/blog/" method="get"><label class="sr" for="q">Buscar guia</label><input id="q" name="q" type="search" placeholder="Buscar guia: ex. redação, funções, genética…" autocomplete="off" enterkeyhint="search"><button class="btn" type="submit">Buscar</button></form>'
@@ -86,12 +86,12 @@ home=('<section class="hero"><div><span class="pill">%d GUIAS • 6 ÁREAS • G
  '<section class="section"><div class="band"><h2>Pronto para estudar com mais clareza?</h2><p>Escolha uma área e abra o primeiro guia agora.</p><a class="btn" href="#materias">Ver matérias</a></div></section>'
  )%(len(G),SVG,areas_html,len(G),''.join(card(g) for g in dest))
 raw=open(P('public','index.html'),encoding='utf-8').read()
-hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=10').replace('styles.css?v=2','styles.css?v=4')
+hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=11').replace('styles.css?v=2','styles.css?v=4')
 hd=re.sub(r'<title>.*?</title>','<title>Mapas Mentais ENEM | Guias e mapas mentais por matéria</title>',hd)
 open(P('public','index.html'),'w',encoding='utf-8').write(page(hd,home))
 # ---- /blog/
 raw=open(P('public','blog','index.html'),encoding='utf-8').read()
-hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=10').replace('styles.css?v=2','styles.css?v=4')
+hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=11').replace('styles.css?v=2','styles.css?v=4')
 secs=''.join('<section id="%s" class="section sec"><h2><span>%s</span> %s <small>%d guias</small></h2><div class="grid">%s</div></section>'%(a['slug'],a['emoji'],a['nome'],len(por[a['slug']]),''.join(card(g) for g in sorted(por[a['slug']],key=lambda g:(g['eyebrow'],g['title'])))) for a in AREAS)
 blog='<div class="pagehead"><div class="eyebrow">BIBLIOTECA</div><h1>Todos os guias do ENEM</h1><p class="lead">%d guias organizados por área. Escolha uma matéria ou busque pelo assunto.</p>%s%s</div><p id="nada" class="nada" hidden></p>%s'%(len(G),SEARCH,chips(),secs)
 open(P('public','blog','index.html'),'w',encoding='utf-8').write(page(hd,blog).replace('</body>',JS+'</body>'))
@@ -114,7 +114,7 @@ for a in AREAS:
 # ---- sitemaps
 for f in (P('public','sitemap.xml'),P('sitemap.xml')):
     s=open(f,encoding='utf-8').read()
-    for u in urls+[SITE+'/app/',SITE+'/mapas-mentais-enem/']+[SITE+g['href'] for g in G]:
+    for u in urls+[SITE+'/app/',SITE+'/mapas-mentais-enem/',SITE+'/privacidade/']+[SITE+g['href'] for g in G]:
         if u not in s: s=s.replace('</urlset>','<url><loc>%s</loc></url>\n</urlset>'%u)
     open(f,'w',encoding='utf-8').write(s)
 print('ok',len(G),'guias',{a['slug']:len(por[a['slug']]) for a in AREAS})
@@ -131,7 +131,8 @@ for a in AREAS:
         if not os.path.exists(f): continue
         t=open(f,encoding='utf-8').read();o=t
         t=re.sub(r'<header class="top">.*?</header>',HEADER,t,count=1,flags=re.S)
-        t=re.sub(r'<footer>.*?</footer>',footer(),t,count=1,flags=re.S)
+        t=re.sub(r'<footer>.*?</footer>(<script data-auto src="/cookies\.js[^>]*></script>)?',footer(),t,count=1,flags=re.S)
+        if '/cookies.js' not in t: t=t.replace('</body>','<script data-auto src="/cookies.js?v=1" defer></script></body>',1)
         t=re.sub(r'<nav class="crumb" data-auto[^>]*>.*?</nav>','',t,flags=re.S)
         t=re.sub(r'<aside class="rel" data-auto>.*?</aside>','',t,flags=re.S)
         t=re.sub(r'<a class="voltar" data-auto[^>]*>.*?</a>','',t,flags=re.S)
@@ -201,3 +202,23 @@ def _vendas():
     os.makedirs(P('public','mapas-mentais-enem'),exist_ok=True)
     open(P('public','mapas-mentais-enem','index.html'),'w',encoding='utf-8').write(page(h,body))
 _vendas()
+
+# ---- politica de privacidade
+def _priv():
+    url=SITE+'/privacidade/'
+    t='Política de privacidade e cookies'
+    d='Como o Mapas Mentais ENEM trata seus dados: sem cookies de rastreamento, com dados guardados no seu aparelho e só o necessário para liberar o app após a compra.'
+    B=lambda h,x:'<h2>%s</h2>%s'%(h,x)
+    body=('<div class="pagehead"><nav class="crumb" aria-label="Trilha de navegação"><a href="/">Início</a> / Privacidade</nav><h1>Política de privacidade e cookies</h1><p class="lead">Explicamos, de forma simples, o que este site guarda e por quê. Atualizada em janeiro de 2027.</p></div>'
+      '<article class="article priv">'
+      +B('Resumo',"<ul><li>Não usamos cookies de rastreamento, de publicidade nem ferramentas de análise de visitantes.</li><li>O progresso do app fica só no seu aparelho.</li><li>Se você comprar, usamos seu e-mail para liberar o app para você.</li></ul>")
+      +B('O que fica guardado no seu aparelho',"<p>O app Revisão ENEM usa o armazenamento do navegador (localStorage) para guardar seu progresso, suas preferências (como quantos cartões novos por dia) e, se você liberar a versão completa, os cartões exclusivos, para funcionar sem internet. O botão “Ouvir este guia” usa a voz do seu próprio aparelho. O aviso de privacidade guarda apenas que você já o viu. Você pode apagar tudo isso a qualquer momento nos ajustes do app ou limpando os dados do navegador.</p>")
+      +B('Compra e liberação do app',"<p>A compra é feita na plataforma Cakto, que processa o pagamento e tem a própria política de privacidade. Este site não recebe nem guarda dados de cartão. Quando a compra é aprovada, a Cakto nos avisa e guardamos seu e-mail e o número do pedido, somente para liberar o app. Para limitar o uso a 2 aparelhos por compra, guardamos também um identificador aleatório de cada aparelho em que você liberou o app. Se a compra for reembolsada, o acesso ao app é cancelado.</p>")
+      +B('Onde os dados ficam',"<p>Os dados da liberação ficam em um banco de dados do serviço Supabase, na região da América do Sul, com acesso restrito. O site é hospedado na HostGator, que pode manter registros técnicos de acesso (como endereço IP e data), como qualquer servidor web.</p>")
+      +B('Seus direitos',"<p>Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir acesso, correção ou exclusão dos seus dados, e saber como eles são usados. Para isso, fale conosco pelo canal de suporte informado na sua compra, indicando o e-mail usado.</p>")
+      +B('Links para outros sites',"<p>Os botões de compra levam à Cakto. Ao sair deste site, valem as regras do site de destino.</p>")
+      +B('Mudanças','<p>Se algo mudar, atualizamos esta página.</p>')
+      +'</article>')
+    os.makedirs(P('public','privacidade'),exist_ok=True)
+    open(P('public','privacidade','index.html'),'w',encoding='utf-8').write(page(head(t,d,url),body))
+_priv()
