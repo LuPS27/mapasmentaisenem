@@ -51,7 +51,7 @@ def card(g):
             %(g['area']['cor'],g['eyebrow'],g['title'],g['desc'],g['href']))
 def head(title,desc,url,extra='',img=None):
     img=img or SITE+'/assets/hero.svg'
-    return ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><link rel="stylesheet" href="/styles.css?v=11"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd934"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Mapas Mentais ENEM"><meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">%s</head>'
+    return ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><link rel="stylesheet" href="/styles.css?v=12"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffd934"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Mapas Mentais ENEM"><meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">%s</head>'
             %(e(title),e(desc),url,e(title),e(desc),url,img,extra))
 HEADER='<header class="top"><a class="brand" href="/"><span class="logo">MM</span> MAPAS MENTAIS ENEM</a><nav class="nav"><a href="/#materias">MATÉRIAS</a><a href="/#como">COMO FUNCIONA</a><a href="/blog/">GUIAS</a><a class="nav-app" href="/app/">APP</a></nav></header>'
 def footer():
@@ -86,12 +86,12 @@ home=('<section class="hero"><div><span class="pill">%d GUIAS • 6 ÁREAS • G
  '<section class="section"><div class="band"><h2>Pronto para estudar com mais clareza?</h2><p>Escolha uma área e abra o primeiro guia agora.</p><a class="btn" href="#materias">Ver matérias</a></div></section>'
  )%(len(G),SVG,areas_html,len(G),''.join(card(g) for g in dest))
 raw=open(P('public','index.html'),encoding='utf-8').read()
-hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=11').replace('styles.css?v=2','styles.css?v=4')
+hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=12').replace('styles.css?v=2','styles.css?v=4')
 hd=re.sub(r'<title>.*?</title>','<title>Mapas Mentais ENEM | Guias e mapas mentais por matéria</title>',hd)
 open(P('public','index.html'),'w',encoding='utf-8').write(page(hd,home))
 # ---- /blog/
 raw=open(P('public','blog','index.html'),encoding='utf-8').read()
-hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=11').replace('styles.css?v=2','styles.css?v=4')
+hd=raw[:raw.index('<body>')].replace('styles.css?v=3','styles.css?v=12').replace('styles.css?v=2','styles.css?v=4')
 secs=''.join('<section id="%s" class="section sec"><h2><span>%s</span> %s <small>%d guias</small></h2><div class="grid">%s</div></section>'%(a['slug'],a['emoji'],a['nome'],len(por[a['slug']]),''.join(card(g) for g in sorted(por[a['slug']],key=lambda g:(g['eyebrow'],g['title'])))) for a in AREAS)
 blog='<div class="pagehead"><div class="eyebrow">BIBLIOTECA</div><h1>Todos os guias do ENEM</h1><p class="lead">%d guias organizados por área. Escolha uma matéria ou busque pelo assunto.</p>%s%s</div><p id="nada" class="nada" hidden></p>%s'%(len(G),SEARCH,chips(),secs)
 open(P('public','blog','index.html'),'w',encoding='utf-8').write(page(hd,blog).replace('</body>',JS+'</body>'))
@@ -175,8 +175,7 @@ def _vendas():
     url=SITE+'/mapas-mentais-enem/'
     t='Mapas Mentais ENEM: 80 mapas mentais e 80 cards visuais + app de revisão'
     d='Coleção digital com 80 mapas mentais e 80 cards visuais para revisar o ENEM com clareza e rapidez, mais o app Revisão ENEM com flashcards. R$ 27,90, garantia de 7 dias.'
-    ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Product","name":"Mapas Mentais ENEM","description":d,"image":SITE+"/assets/capas/matematica.png","brand":{"@type":"Brand","name":"Mapas Mentais ENEM"},"offers":{"@type":"Offer","price":"27.90","priceCurrency":"BRL","availability":"https://schema.org/InStock","url":url}},ensure_ascii=False)+'</script>'
-    capas=''.join('<img src="/assets/capas/%s.svg" alt="Capa de %s" width="1200" height="630" loading="lazy">'%(a['slug'],a['nome']) for a in AREAS)
+    ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Product","name":"Mapas Mentais ENEM","description":d,"image":SITE+"/assets/amostra-funcao-exponencial-logaritmos.webp","brand":{"@type":"Brand","name":"Mapas Mentais ENEM"},"offers":{"@type":"Offer","price":"27.90","priceCurrency":"BRL","availability":"https://schema.org/InStock","url":url}},ensure_ascii=False)+'</script>'
     cta='<a class="btn big" href="%s" rel="noopener">Quero a coleção por R$ 27,90</a>'%CHECKOUT
     faq=[('Como eu recebo o material?','Depois da compra aprovada, você recebe o acesso por e-mail e entra na área de membros da Cakto, no computador ou no celular.'),
          ('Como libero o app Revisão ENEM?','Abra o app, toque em “Já comprei” e digite o e-mail usado na compra. A liberação é automática e vale para até 2 aparelhos seus.'),
@@ -187,18 +186,21 @@ def _vendas():
     faqh=''.join('<details><summary>%s</summary><p>%s</p></details>'%(e(q),e(r)) for q,r in faq)
     fld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q,r in faq]},ensure_ascii=False)
     body=('<section class="vd-hero"><div><p class="eyebrow">COLEÇÃO DIGITAL • ENEM</p><h1>Estude o ENEM com <span class="underline">80 mapas mentais</span> e 80 cards visuais.</h1>'
-      '<p class="lead">Tudo organizado por área, para você entender, ligar os conceitos e revisar rápido. E ainda leva de bônus o app Revisão ENEM, com flashcards de revisão espaçada.</p>'
+      '<p class="lead">Coleção digital com 80 mapas mentais e 80 cards visuais para revisar os principais conteúdos do ENEM com clareza, rapidez e organização. E de bônus, o app Revisão ENEM.</p>'
       '<div class="vd-cta">'+cta+'<span class="mini">R$ 27,90 • acesso imediato • garantia de 7 dias</span></div></div>'
-      '<div class="vd-capas">'+capas+'</div></section>'
+      '<div class="vd-hero-img"><img src="/assets/amostra-funcao-exponencial-logaritmos.webp" alt="Exemplo de mapa mental: Função exponencial e logaritmos" width="1080" height="1080" fetchpriority="high"><span class="tag">Exemplo do material</span></div></section>'
+      '<section class="section"><h2>Veja o material por dentro</h2><p class="lead">Cada mapa resume o tema em blocos coloridos, com definição, exemplo, aplicação e o foco que o ENEM cobra. Estes são dois exemplos reais da coleção.</p><div class="vd-amostras">'
+      '<figure><img src="/assets/amostra-funcao-exponencial-logaritmos.webp" alt="Mapa mental de Matemática: Função exponencial e logaritmos, com definição, relação com logaritmos, aplicação e foco no ENEM" width="1080" height="1080" loading="lazy"><figcaption><b>Matemática</b> • Função exponencial e logaritmos</figcaption></figure>'
+      '<figure><img src="/assets/amostra-estrategia-prova-tempo.webp" alt="Mapa mental de Estratégia: prova e tempo, com dicas para começar com calma, priorizar, marcar as difíceis, controlar o ritmo e revisar" width="777" height="1100" loading="lazy"><figcaption><b>Estratégia</b> • Prova e tempo</figcaption></figure></div></section>'
       '<section class="section"><h2>O que você recebe</h2><div class="vd-grid">'
-      '<div class="vd-c" style="--c:var(--blue)"><b>80 mapas mentais</b><p>Os principais conteúdos do ENEM resumidos em mapas claros, com os conceitos ligados entre si.</p></div>'
-      '<div class="vd-c" style="--c:var(--pink)"><b>80 cards visuais</b><p>Cards rápidos para revisar antes da prova, no celular ou impressos.</p></div>'
+      '<div class="vd-c" style="--c:var(--blue)"><b>80 mapas mentais</b><p>Os principais conteúdos do ENEM em mapas claros e ilustrados, com os conceitos ligados entre si, por área do conhecimento.</p></div>'
+      '<div class="vd-c" style="--c:var(--pink)"><b>80 cards visuais</b><p>Cards diretos para revisar rápido, no celular, antes da prova ou nos intervalos do estudo.</p></div>'
       '<div class="vd-c" style="--c:var(--green)"><b>Bônus: app Revisão ENEM</b><p>541 flashcards com revisão espaçada: o app mostra de novo o que você errou, na hora certa. Funciona offline.</p></div></div></section>'
       '<section class="section"><h2>Como funciona</h2><ol class="vd-steps"><li><b>Compre</b> pela Cakto, com pagamento seguro.</li><li><b>Entre</b> na área de membros com o acesso enviado por e-mail.</li><li><b>Libere o app</b> tocando em “Já comprei” e digitando o e-mail da compra.</li></ol></section>'
       '<section class="section"><div class="promo"><div><p class="eyebrow">VEJA ANTES DE COMPRAR</p><h2>Teste o app e leia os guias, de graça</h2><p>O app tem uma parte liberada para testar e o site tem mais de 150 guias gratuitos para você conhecer o estilo do material.</p><a class="btn" href="/app/">Testar o app grátis</a> <a class="btn alt" href="/blog/">Ver os guias</a></div><div class="promo-i"><img src="/assets/capas/humanas.svg" alt="" width="1200" height="630" loading="lazy"></div></div></section>'
       '<section class="section"><h2>Perguntas frequentes</h2><div class="vd-faq">'+faqh+'</div></section>'
       '<section class="section"><div class="vd-final"><h2>Comece a revisar hoje</h2><p>R$ 27,90 em pagamento único, com garantia de 7 dias.</p>'+cta+'</div></section>')
-    h=head(t,d,url,extra=ld+'<script type="application/ld+json">'+fld+'</script>',img=SITE+'/assets/capas/matematica.png')
+    h=head(t,d,url,extra=ld+'<script type="application/ld+json">'+fld+'</script>',img=SITE+'/assets/amostra-funcao-exponencial-logaritmos.webp')
     os.makedirs(P('public','mapas-mentais-enem'),exist_ok=True)
     open(P('public','mapas-mentais-enem','index.html'),'w',encoding='utf-8').write(page(h,body))
 _vendas()
