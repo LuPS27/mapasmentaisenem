@@ -229,3 +229,26 @@ footer a{font-weight:700;text-underline-offset:3px}
 .promo .btn{background:var(--ink);color:#fff}
 .promo-i img{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 6px 0 var(--ink)}
 @media(max-width:800px){.promo{grid-template-columns:1fr}.promo-i{order:-1}}
+
+/* Pagina de vendas */
+.vd-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;padding:18px 0 8px}
+.vd-hero h1{font-size:clamp(32px,5vw,58px);line-height:1.03;margin:8px 0 0;letter-spacing:-.035em}
+.vd-cta{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:22px}
+.vd-cta .mini{font-size:14px;color:#444;font-weight:700}
+.vd-capas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vd-capas img{display:block;width:100%;height:auto;border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 4px 0 var(--ink)}
+.vd-capas img:nth-child(odd){transform:rotate(-1.2deg)}.vd-capas img:nth-child(even){transform:rotate(1.2deg)}
+.vd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vd-c{background:#fff;border:2px solid var(--ink);border-top:12px solid var(--c);border-radius:18px;padding:20px;box-shadow:3px 4px 0 var(--ink)}
+.vd-c b{display:block;font-size:20px;margin-bottom:8px}.vd-c p{margin:0;line-height:1.55}
+.vd-steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vd-steps li{counter-increment:s;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;line-height:1.55}
+.vd-steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);font-weight:900;margin-bottom:10px}
+.vd-faq details{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+.vd-faq summary{font-weight:800;cursor:pointer;font-size:17px}
+.vd-faq p{margin:10px 0 0;line-height:1.6}
+.vd-final{background:var(--yellow);border:3px solid var(--ink);border-radius:28px;padding:clamp(24px,4vw,44px);text-align:center;box-shadow:7px 8px 0 var(--ink)}
+.vd-final h2{margin:0 0 8px;font-size:clamp(28px,4vw,42px)}.vd-final p{margin:0 0 18px;font-size:18px}
+.vd-final .btn{background:var(--ink);color:#fff}
+.btn.big{font-size:18px;padding:16px 30px}
+@media(max-width:800px){.vd-hero{grid-template-columns:1fr}.vd-grid,.vd-steps{grid-template-columns:1fr}.vd-capas{order:-1}}
