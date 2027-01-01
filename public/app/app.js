@@ -38,7 +38,7 @@
   // Pergunta ao servidor se o código vale. Cada código funciona em até 2 aparelhos; o servidor entrega o pacote exclusivo.
   function pedir(code) {
     if (!S.dev) { S.dev = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)); save(); }
-    return fetch(CFG.FUNC_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code, device: S.dev }) })
+    return fetch(CFG.FUNC_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(code.indexOf('@') > 0 ? { email: code.toLowerCase(), device: S.dev } : { code: code, device: S.dev }) })
       .then(function (r) { return r.json().catch(function () { return { erro: 'servidor' }; }); })
       .catch(function () { return { erro: 'rede' }; });
   }
@@ -48,7 +48,7 @@
     var cont = {}; cards.forEach(function (c) { cont[c.a] = (cont[c.a] || 0) + 1; });
     S.extra.forEach(function (c) { if (!tem[c.id]) { cards.push(c); byId[c.id] = c; ordemArea[c.id] = cont[c.a] = (cont[c.a] || 0) + 1; } });
   }
-  var MSG = { codigo: 'Código não reconhecido. Confira e tente de novo.', limite: 'Esse código já está ativo em 2 aparelhos. Fale com o suporte para liberar outro.', rede: 'Sem conexão com a internet. Conecte-se e tente de novo.', servidor: 'Não deu para validar agora. Tente de novo em instantes.' };
+  var MSG = { email: 'Não encontramos uma compra aprovada com esse e-mail. Use o mesmo e-mail da compra.', codigo: 'Código não reconhecido. Confira e tente de novo.', limite: 'Esse código já está ativo em 2 aparelhos. Fale com o suporte para liberar outro.', rede: 'Sem conexão com a internet. Conecte-se e tente de novo.', servidor: 'Não deu para validar agora. Tente de novo em instantes.' };
   // Libera com um código válido. Devolve '' se deu certo, ou a mensagem de erro.
   function liberar(code) {
     return pedir(code).then(function (r) {
@@ -117,7 +117,7 @@
     html += '</div>';
     if (!S.unlocked) {
       html += '<div class="ap-lock"><h2>Versão gratuita: ' + livres + ' de ' + total + ' cartões</h2><p>Desbloqueie todos os cartões do app e mais ' + (CFG.PREMIUM_COUNT || 0) + ' cartões <b>exclusivos</b> (fórmulas, repertório de redação e estratégias de prova) que não estão em nenhum guia do site.</p><div class="ap-lock-btns">' +
-        (CFG.CHECKOUT_URL ? '<a class="btn" href="' + esc(CFG.CHECKOUT_URL) + '" target="_blank" rel="noopener">Desbloquear tudo</a>' : '') + '<button class="btn alt" data-act="codigo">Tenho um código</button></div></div>';
+        (CFG.CHECKOUT_URL ? '<a class="btn" href="' + esc(CFG.CHECKOUT_URL) + '" target="_blank" rel="noopener">Desbloquear tudo</a>' : '') + '<button class="btn alt" data-act="codigo">Já comprei</button></div></div>';
     }
     html += '<p class="ap-foot">Seu progresso fica salvo neste aparelho. Use <b>Ajustes</b> para fazer backup.</p>';
     root.innerHTML = html;
@@ -180,12 +180,12 @@
     abrir('<h2 id="m-t">Ajustes</h2><label class="fld">Cartões novos por dia<select id="cfg-n">' + [5, 10, 15, 20, 30, 50].map(function (n) { return '<option' + (n === (S.cfg.novos || 15) ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
       (deferredInstall ? '<button class="btn alt full" data-act="instalar">Instalar o app no celular</button>' : '<p class="mini">Para instalar: no Chrome, menu &rarr; <b>Adicionar à tela inicial</b>. No iPhone (Safari): Compartilhar &rarr; <b>Adicionar à Tela de Início</b>.</p>') +
       '<h3>Backup</h3><p class="mini">Seu progresso fica só neste aparelho. Copie o texto abaixo para guardar ou cole um backup para restaurar.</p><textarea id="bk" rows="3" spellcheck="false"></textarea><div class="row"><button class="btn alt" data-act="copiar">Copiar backup</button><button class="btn alt" data-act="restaurar">Restaurar</button></div>' +
-      (S.unlocked ? '<p class="mini">&#9989; Versão completa ativa.</p>' : '<button class="btn alt full" data-act="codigo">Inserir código de acesso</button>') +
+      (S.unlocked ? '<p class="mini">&#9989; Versão completa ativa.</p>' : '<button class="btn alt full" data-act="codigo">Já comprei: liberar</button>') +
       '<button class="danger" data-act="zerar">Apagar meu progresso</button><div class="row"><button class="btn" data-act="salvar-cfg">Salvar</button></div>');
     $('#bk').value = JSON.stringify(S);
   }
   function codigo() {
-    abrir('<h2 id="m-t">Código de acesso</h2><p>Digite o código que você recebeu na compra.</p><label class="fld"><input id="cod" type="text" autocomplete="off" autocapitalize="characters" placeholder="SEU-CODIGO"></label><p class="mini" id="cod-m"></p><div class="row"><button class="btn" data-act="validar">Liberar</button></div>');
+    abrir('<h2 id="m-t">Já comprei</h2><p>Digite o <b>e-mail usado na compra</b> ou o código de acesso que você recebeu.</p><label class="fld"><input id="cod" type="text" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="seu@email.com ou MMENEM-XXXX-XXXX-XXXX"></label><p class="mini" id="cod-m"></p><div class="row"><button class="btn" data-act="validar">Liberar</button></div>');
   }
 
   /* ---------- eventos ---------- */
