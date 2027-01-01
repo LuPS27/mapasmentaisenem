@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Inglês no ENEM: leitura por contexto</title>
+<desc id="desc">Ilustração editorial com livro aberto, balões de diálogo e palavras em inglês destacadas para representar interpretação de textos.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#fff8e8"/><stop offset="1" stop-color="#e9f1ff"/></linearGradient></defs>
+<rect width="1600" height="900" rx="36" fill="url(#bg)"/>
+<circle cx="1320" cy="170" r="120" fill="#f6d65b" opacity=".42"/><circle cx="250" cy="760" r="170" fill="#a8c9f5" opacity=".32"/>
+<g transform="translate(180 190)">
+<rect x="0" y="0" width="1240" height="520" rx="38" fill="#fff" stroke="#18345a" stroke-width="8"/>
+<path d="M620 70 V450" stroke="#18345a" stroke-width="8"/>
+<path d="M90 110 Q360 65 580 135 V425 Q340 350 90 405Z" fill="#f8fbff" stroke="#9ab8dc" stroke-width="5"/>
+<path d="M650 135 Q900 65 1150 110 V405 Q900 350 650 425Z" fill="#f8fbff" stroke="#9ab8dc" stroke-width="5"/>
+<g fill="#18345a" font-family="Arial,sans-serif"><text x="145" y="205" font-size="50" font-weight="700">READ</text><text x="145" y="275" font-size="30">Look for clues</text><text x="145" y="330" font-size="30">around the word.</text><text x="720" y="205" font-size="50" font-weight="700">MEANING</text><text x="720" y="275" font-size="30">Context changes</text><text x="720" y="330" font-size="30">the interpretation.</text></g>
+<g transform="translate(455 -72)"><rect width="330" height="110" rx="28" fill="#f5c842" stroke="#18345a" stroke-width="6"/><text x="165" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="#18345a">CONTEXT</text></g>
+</g>
+<text x="800" y="820" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="700" letter-spacing="5" fill="#18345a">MAPAS PARA O ENEM</text>
+</svg>
