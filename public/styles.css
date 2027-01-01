@@ -252,3 +252,14 @@ footer a{font-weight:700;text-underline-offset:3px}
 .vd-final .btn{background:var(--ink);color:#fff}
 .btn.big{font-size:18px;padding:16px 30px}
 @media(max-width:800px){.vd-hero{grid-template-columns:1fr}.vd-grid,.vd-steps{grid-template-columns:1fr}.vd-capas{order:-1}}
+
+/* Aviso de privacidade */
+.aviso{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:760px;margin:0 auto;display:flex;gap:16px;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:18px;box-shadow:5px 6px 0 var(--ink);padding:14px 16px;animation:avisoIn 260ms var(--ease-out)}
+.aviso p{margin:0;font-size:14px;line-height:1.5}
+.aviso a{font-weight:800}
+.aviso .btn{flex:none;cursor:pointer;font-family:inherit;padding:10px 18px}
+.aviso.sai{opacity:0;transform:translateY(8px);transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
+@keyframes avisoIn{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:560px){.aviso{flex-direction:column;align-items:stretch;gap:10px}.aviso .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.aviso{animation:none}}
+.priv h2{margin:26px 0 8px;font-size:24px}.priv p,.priv li{line-height:1.65}
