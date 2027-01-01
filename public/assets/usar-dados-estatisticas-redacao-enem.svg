@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Como usar dados e estatísticas na redação do ENEM</title>
+<desc id="desc">Infográfico com um dado no centro e quatro etapas ao redor: fonte, contexto, análise e conexão com a tese.</desc>
+<rect width="1600" height="900" fill="#fff9e8"/>
+<circle cx="1320" cy="150" r="190" fill="#ffd934" opacity=".22"/>
+<circle cx="170" cy="780" r="230" fill="#cfc4ff" opacity=".35"/>
+<rect x="80" y="70" width="1440" height="760" rx="42" fill="#ffffff" stroke="#171717" stroke-width="5"/>
+<rect x="120" y="110" width="230" height="54" rx="27" fill="#cfc4ff" stroke="#171717" stroke-width="3"/>
+<text x="235" y="146" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#171717">REDAÇÃO ENEM</text>
+<text x="120" y="245" font-family="Arial,sans-serif" font-size="62" font-weight="900" fill="#171717">Dado não é argumento</text>
+<text x="120" y="310" font-family="Arial,sans-serif" font-size="34" font-weight="600" fill="#454545">Transforme números em raciocínio claro.</text>
+<rect x="610" y="380" width="380" height="180" rx="30" fill="#ffd934" stroke="#171717" stroke-width="5"/>
+<text x="800" y="450" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="800" fill="#171717">UMA ESTATÍSTICA</text>
+<text x="800" y="500" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#171717">precisa de contexto</text>
+<path d="M610 470 H420 V385" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round"/>
+<path d="M990 470 H1180 V385" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round"/>
+<path d="M700 560 V655 H520" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round"/>
+<path d="M900 560 V655 H1080" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round"/>
+<rect x="220" y="325" width="300" height="120" rx="22" fill="#cfc4ff" stroke="#171717" stroke-width="4"/>
+<text x="370" y="375" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="800" fill="#171717">1. FONTE</text>
+<text x="370" y="415" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#171717">De onde veio?</text>
+<rect x="1080" y="325" width="300" height="120" rx="22" fill="#bce8d0" stroke="#171717" stroke-width="4"/>
+<text x="1230" y="375" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="800" fill="#171717">2. CONTEXTO</text>
+<text x="1230" y="415" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#171717">O que foi medido?</text>
+<rect x="250" y="610" width="330" height="120" rx="22" fill="#ffd2b4" stroke="#171717" stroke-width="4"/>
+<text x="415" y="660" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="800" fill="#171717">3. ANÁLISE</text>
+<text x="415" y="700" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#171717">O que revela?</text>
+<rect x="1020" y="610" width="330" height="120" rx="22" fill="#b9d9f7" stroke="#171717" stroke-width="4"/>
+<text x="1185" y="660" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="800" fill="#171717">4. TESE</text>
+<text x="1185" y="700" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#171717">Como sustenta?</text>
+<text x="800" y="785" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#555">MAPAS DO ENEM • ESTUDE COM CONTEXTO E PENSAMENTO CRÍTICO</text>
+</svg>
