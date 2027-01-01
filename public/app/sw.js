@@ -1,4 +1,4 @@
-const V='rev-enem-v4';
+const V='rev-enem-v5';
 const SHELL=['/app/','/app/app.js','/app/app.css','/app/config.js','/app/manifest.webmanifest','/styles.css?v=9','/favicon.svg','/assets/capas/matematica.svg','/assets/capas/linguagens.svg','/assets/capas/natureza.svg','/assets/capas/humanas.svg','/assets/capas/redacao.svg','/assets/capas/estrategia.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
